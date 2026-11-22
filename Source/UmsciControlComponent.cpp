@@ -766,7 +766,11 @@ bool UmsciControlComponent::getShowChannelLabels() const
 void UmsciControlComponent::setShowLevelMeter(bool show)
 {
     if (m_levelMeterPaintComponent)
+    {
         m_levelMeterPaintComponent->setVisible(show);
+        // bounds are only applied while visible, so lay out again to place the meter
+        resized();
+    }
 }
 
 bool UmsciControlComponent::getShowLevelMeter() const

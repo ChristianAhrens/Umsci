@@ -67,10 +67,10 @@ MainComponent::MainComponent()
 
     m_aboutComponent = std::make_unique<AboutComponent>(BinaryData::UmsciRect_png, BinaryData::UmsciRect_pngSize);
     m_aboutButton = std::make_unique<juce::DrawableButton>("About", juce::DrawableButton::ButtonStyle::ImageFitted);
-    m_aboutButton->setTooltip(juce::String("About") + juce::JUCEApplication::getInstance()->getApplicationName());
+    m_aboutButton->setTooltip(juce::String("About ") + juce::JUCEApplication::getInstance()->getApplicationName());
     m_aboutButton->onClick = [this] {
         juce::PopupMenu aboutMenu;
-        aboutMenu.addCustomItem(1, std::make_unique<CustomAboutItem>(m_aboutComponent.get(), juce::Rectangle<int>(250, 250)), nullptr, juce::String("Info about") + juce::JUCEApplication::getInstance()->getApplicationName());
+        aboutMenu.addCustomItem(1, std::make_unique<CustomAboutItem>(m_aboutComponent.get(), juce::Rectangle<int>(250, 250)), nullptr, juce::String("Info about ") + juce::JUCEApplication::getInstance()->getApplicationName());
         aboutMenu.showMenuAsync(juce::PopupMenu::Options());
     };
     m_aboutButton->setAlwaysOnTop(true);
@@ -890,8 +890,8 @@ void MainComponent::handleSettingsLookAndFeelMenuResult(int selectedId)
     {
     case UmsciSettingsOption::LookAndFeel_FollowHost:
         setSettingsItemsCheckState(1, 0, 0);
-        if (onPaletteStyleChange && m_settingsHostLookAndFeelId != -1)
-            onPaletteStyleChange(m_settingsHostLookAndFeelId, false);
+        if (onPaletteStyleChange)
+            onPaletteStyleChange(JUCEAppBasics::CustomLookAndFeel::PS_Dark, true); // style is determined by the host's dark mode setting
         break;
     case UmsciSettingsOption::LookAndFeel_Dark:
         setSettingsItemsCheckState(0, 1, 0);
@@ -1688,6 +1688,9 @@ bool MainComponent::isFullscreenEnabled()
 
     jassertfalse;
     return false;
+#else
+    // iOS, Android and Linux always run fullscreen/kiosk (see MainWindow in Main.cpp)
+    return true;
 #endif
 }
 

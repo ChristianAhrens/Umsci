@@ -157,7 +157,8 @@ public:
     /**
      * @brief Fired when the look-and-feel palette changes, so the host application
      *        (if this is used as a plugin) can update its own colour scheme.
-     * Parameters: (paletteIndex, isDark).
+     * Parameters: (paletteStyle, followLocalStyle). With followLocalStyle = true the
+     *             palette follows the OS dark mode setting and paletteStyle is ignored.
      */
     std::function<void(int, bool)> onPaletteStyleChange;
 
@@ -325,7 +326,6 @@ private:
 
     std::unique_ptr<juce::DrawableButton>           m_settingsButton;
     std::map<int, std::pair<std::string, int>>      m_settingsItems;
-    int                                             m_settingsHostLookAndFeelId = -1;
 
     std::unique_ptr<juce::DrawableButton>           m_connectionToggleButton;
 

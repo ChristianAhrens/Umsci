@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Changed submodule JUCE to tag 9.0.6; replaced the deprecated AlertWindow::showOkCancelBox by AlertWindow::showAsync
 
 ### Fixed
+- Fixed Umsci "Follow host" look and feel not following the OS dark mode
+- Fixed Umsci connecting indicator not repainting after a status change
+- Fixed Umsci layout when the level meter is switched on
+- Fixed Umsci default configuration using the id of the upmix settings as control size
+- Fixed missing spaces in Umsci tooltips and menu titles
+- Fixed undefined return value of isFullscreenEnabled() on iOS, Android and Linux
 
 ## [0.6.3] 2026-09-09
 ### Added

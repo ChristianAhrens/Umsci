@@ -49,6 +49,7 @@ void UmsciConnectingComponent::setConnectionStatus(Status status)
     }
 
     m_connectionStatusDescription = statusDescription;
+    repaint();
 }
 
 void UmsciConnectingComponent::setConnectionParameters(const juce::IPAddress& ip, int port)

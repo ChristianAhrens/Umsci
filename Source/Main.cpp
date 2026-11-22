@@ -88,7 +88,10 @@ public:
             auto mainComponent = std::make_unique<MainComponent>();
             mainComponent->onPaletteStyleChange = [=](int paletteStyle, bool followLocalStyle) {
                 m_followLocalStyle = followLocalStyle;
-                applyPaletteStyle(static_cast<JUCEAppBasics::CustomLookAndFeel::PaletteStyle>(paletteStyle));
+                if (m_followLocalStyle)
+                    darkModeSettingChanged();
+                else
+                    applyPaletteStyle(static_cast<JUCEAppBasics::CustomLookAndFeel::PaletteStyle>(paletteStyle));
             };
             mainComponent->onSetFullscreenWindow = [=](bool fullscreenWindow) { setFullscreenWindow(fullscreenWindow); };
             setContentOwned(mainComponent.release(), true);
