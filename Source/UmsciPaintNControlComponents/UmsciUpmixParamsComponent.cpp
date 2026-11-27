@@ -17,14 +17,18 @@
  */
 
 #include "UmsciUpmixParamsComponent.h"
+#include <Theme.h>
 
 UmsciUpmixParamsComponent::UmsciUpmixParamsComponent()
 {
     setOpaque(false);
     setInterceptsMouseClicks(true, true);
 
-    m_spreadSlider = std::make_unique<juce::Slider>(juce::Slider::LinearHorizontal,
-                                                    juce::Slider::NoTextBox);
+    // drawn like the crosspoint sliders of Mema.Re (see JUCEAppBasics::CustomLookAndFeel), but without toggling
+    m_spreadSlider = std::make_unique<JUCEAppBasics::ToggleStateSlider>(juce::Slider::LinearHorizontal,
+                                                                        juce::Slider::NoTextBox);
+    m_spreadSlider->setTogglalbe(false);
+    m_spreadSlider->displayValueConverter = [](double value) { return juce::String(value, 2); };
     m_spreadSlider->setRange(0.0, 1.0, 0.0);
     m_spreadSlider->setValue(static_cast<double>(m_spread), juce::dontSendNotification);
     m_spreadSlider->setColour(juce::Slider::thumbColourId, m_highlightColour);
@@ -225,13 +229,13 @@ void UmsciUpmixParamsComponent::paint(juce::Graphics& g)
     const auto contentBounds = bounds.withWidth(contentWidth);
     const auto stripBounds   = bounds.withLeft(contentWidth);
 
-    g.setColour(findColour(juce::ResizableWindow::backgroundColourId).withAlpha(0.93f));
+    g.setColour(findColour(juce::ResizableWindow::backgroundColourId).withAlpha(JUCEAppBasics::Theme::Alpha::panel));
     g.fillRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f);
 
     g.setColour(m_highlightColour);
     g.drawRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f, 1.5f);
 
-    g.setColour(m_highlightColour.withAlpha(0.35f));
+    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::separator));
     g.drawVerticalLine(contentWidth, 5.0f, static_cast<float>(getHeight()) - 5.0f);
 
     paintContent(g, contentBounds);
@@ -313,7 +317,7 @@ void UmsciUpmixParamsComponent::paintGrabStrip(juce::Graphics& g, juce::Rectangl
     const float cx = static_cast<float>(stripBounds.getCentreX());
     const float cy = static_cast<float>(stripBounds.getCentreY());
 
-    g.setColour(m_highlightColour.withAlpha(0.75f));
+    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::grip));
     for (int i = -1; i <= 1; ++i)
     {
         const auto pill = juce::Rectangle<float>(
@@ -349,7 +353,7 @@ void UmsciUpmixParamsComponent::mouseUp(const juce::MouseEvent& e)
 void UmsciUpmixParamsComponent::timerCallback()
 {
     m_flashState = !m_flashState;
-    setAlpha(m_flashState ? 1.0f : 0.25f);
+    setAlpha(m_flashState ? 1.0f : JUCEAppBasics::Theme::Alpha::flashDim);
     repaint();
 }
 
