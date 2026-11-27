@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 - Changed submodule JUCE to tag 9.0.6; replaced the deprecated AlertWindow::showOkCancelBox by AlertWindow::showAsync
+- Changed colours, fonts and sizes of Umsci to come from a central theme in JUCE-AppBasics, without visible change
+- Changed the accent colour to be stored by name in the configuration; an accent colour stored by an earlier version resets to green
 
 ### Fixed
 - Fixed Umsci "Follow host" look and feel not following the OS dark mode

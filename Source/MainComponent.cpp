@@ -102,11 +102,9 @@ MainComponent::MainComponent()
     m_settingsItems[UmsciSettingsOption::ControlFormat_9point1] = std::make_pair(std::string("9.1 Surround"), 0);
     m_settingsItems[UmsciSettingsOption::ControlFormat_9point1point6] = std::make_pair(juce::AudioChannelSet::create9point1point6().getDescription().toStdString(), 0);
     // default panning colour is green
-    m_settingsItems[UmsciSettingsOption::ControlColour_Green] = std::make_pair("Green", 1);
-    m_settingsItems[UmsciSettingsOption::ControlColour_Red] = std::make_pair("Red", 0);
-    m_settingsItems[UmsciSettingsOption::ControlColour_Blue] = std::make_pair("Blue", 0);
-    m_settingsItems[UmsciSettingsOption::ControlColour_Pink] = std::make_pair("Anni Pink", 0);
-    m_settingsItems[UmsciSettingsOption::ControlColour_Laser] = std::make_pair("Laser", 0);
+    // default accent colour is green
+    for (auto i = 0; i < JUCEAppBasics::Theme::numAccentColours; ++i)
+        m_settingsItems[UmsciSettingsOption::ControlColour_First + i] = std::make_pair(JUCEAppBasics::Theme::getAccentMenuName(JUCEAppBasics::Theme::getAccentColourByIndex(i)).toStdString(), 0 == i ? 1 : 0);
     // connection settings
     m_settingsItems[UmsciSettingsOption::ConnectionSettings] = std::make_pair("Connection settings...", 0);
     // upmix settings
@@ -683,9 +681,9 @@ void MainComponent::resized()
         {
             auto leftButtons  = safeBounds.removeFromLeft(36);
             auto rightButtons = safeBounds.removeFromLeft(36);
-            m_aboutButton->setBounds(leftButtons.removeFromTop(35).removeFromBottom(30));
-            m_settingsButton->setBounds(leftButtons.removeFromTop(35).removeFromBottom(30));
-            m_connectionToggleButton->setBounds(rightButtons.removeFromTop(35).removeFromBottom(30));
+            m_aboutButton->setBounds(leftButtons.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
+            m_settingsButton->setBounds(leftButtons.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
+            m_connectionToggleButton->setBounds(rightButtons.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
         }
     }
 }
@@ -911,41 +909,17 @@ void MainComponent::handleSettingsLookAndFeelMenuResult(int selectedId)
 
 void MainComponent::handleSettingsControlColourMenuResult(int selectedId)
 {
-    // helper internal function to avoid code clones
-    std::function<void(int, int, int, int, int)> setSettingsItemsCheckState = [=](int green, int red, int blue, int pink, int laser) {
-        m_settingsItems[UmsciSettingsOption::ControlColour_Green].second = green;
-        m_settingsItems[UmsciSettingsOption::ControlColour_Red].second = red;
-        m_settingsItems[UmsciSettingsOption::ControlColour_Blue].second = blue;
-        m_settingsItems[UmsciSettingsOption::ControlColour_Pink].second = pink;
-        m_settingsItems[UmsciSettingsOption::ControlColour_Laser].second = laser;
-    };
-
-    switch (selectedId)
+    // the settings menu entries are in the order of JUCEAppBasics::Theme::AccentColour
+    const auto index = selectedId - UmsciSettingsOption::ControlColour_First;
+    if (0 > index || JUCEAppBasics::Theme::numAccentColours <= index)
     {
-    case UmsciSettingsOption::ControlColour_Green:
-        setSettingsItemsCheckState(1, 0, 0, 0, 0);
-        setControlColour(juce::Colours::forestgreen);
-        break;
-    case UmsciSettingsOption::ControlColour_Red:
-        setSettingsItemsCheckState(0, 1, 0, 0, 0);
-        setControlColour(juce::Colours::orangered);
-        break;
-    case UmsciSettingsOption::ControlColour_Blue:
-        setSettingsItemsCheckState(0, 0, 1, 0, 0);
-        setControlColour(juce::Colours::dodgerblue);
-        break;
-    case UmsciSettingsOption::ControlColour_Pink:
-        setSettingsItemsCheckState(0, 0, 0, 1, 0);
-        setControlColour(juce::Colours::deeppink);
-        break;
-    case UmsciSettingsOption::ControlColour_Laser:
-        setSettingsItemsCheckState(0, 0, 0, 0, 1);
-        setControlColour(juce::Colour(0xd1, 0xff, 0x4f));
-        break;
-    default:
         jassertfalse; // unknown id fed in unintentionally ?!
-        break;
+        return;
     }
+
+    for (auto i = 0; i < JUCEAppBasics::Theme::numAccentColours; ++i)
+        m_settingsItems[UmsciSettingsOption::ControlColour_First + i].second = (i == index) ? 1 : 0;
+    setControlColour(JUCEAppBasics::Theme::getAccentColour(JUCEAppBasics::Theme::getAccentColourByIndex(index)));
 }
 
 void MainComponent::handleSettingsFullscreenModeToggleResult()
@@ -1083,22 +1057,7 @@ void MainComponent::setControlColour(const juce::Colour& controlColour)
 
 void MainComponent::applyControlColour()
 {
-    auto customLookAndFeel = dynamic_cast<JUCEAppBasics::CustomLookAndFeel*>(&getLookAndFeel());
-    if (customLookAndFeel)
-    {
-        switch (customLookAndFeel->getPaletteStyle())
-        {
-        case JUCEAppBasics::CustomLookAndFeel::PS_Light:
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringPeakColourId, m_controlColour.brighter());
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId, m_controlColour);
-            break;
-        case JUCEAppBasics::CustomLookAndFeel::PS_Dark:
-        default:
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringPeakColourId, m_controlColour.darker());
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId, m_controlColour);
-            break;
-        }
-    }
+    JUCEAppBasics::CustomLookAndFeel::applyAccentColour(getLookAndFeel(), m_controlColour);
 
     if (m_dbprProjectComponent)
         m_dbprProjectComponent->setHighlightColour(m_controlColour);
@@ -1160,7 +1119,7 @@ void MainComponent::performConfigurationDump()
         for (int i = UmsciSettingsOption::ControlColour_First; i <= UmsciSettingsOption::ControlColour_Last; i++)
         {
             if (m_settingsItems[i].second == 1)
-                controlColourXmlElmement->addTextElement(juce::String(i));
+                controlColourXmlElmement->addTextElement(JUCEAppBasics::Theme::getAccentName(JUCEAppBasics::Theme::getAccentColourByIndex(i - UmsciSettingsOption::ControlColour_First)));
         }
         visuConfigXmlElement->addChildElement(controlColourXmlElmement.release());
 
@@ -1417,8 +1376,9 @@ void MainComponent::onConfigUpdated()
         auto controlColourXmlElement = visuConfigState->getChildByName(UmsciAppConfiguration::getTagName(UmsciAppConfiguration::TagID::CONTROLCOLOUR));
         if (controlColourXmlElement)
         {
-            auto controlColourSettingsOptionId = controlColourXmlElement->getAllSubText().getIntValue();
-            handleSettingsControlColourMenuResult(controlColourSettingsOptionId);
+            // the accent colour is persisted by name; an unknown value (e.g. a value of an older version) falls back to the default
+            const auto accent = JUCEAppBasics::Theme::findAccentByName(controlColourXmlElement->getAllSubText().trim()).value_or(JUCEAppBasics::Theme::AccentColour::Green);
+            handleSettingsControlColourMenuResult(UmsciSettingsOption::ControlColour_First + static_cast<int>(accent));
         }
 
         auto controlFormatXmlElement = visuConfigState->getChildByName(UmsciAppConfiguration::getTagName(UmsciAppConfiguration::TagID::CONTROLFORMAT));

@@ -38,7 +38,7 @@ void UmsciUpmixIndicatorPaintNControlComponent::paint(juce::Graphics &g)
     auto font = juce::Font(juce::FontOptions(m_subCircleRadius * 1.1f, juce::Font::plain));
     g.setFont(font);
 
-    auto opacity = (isTimerRunning() && !m_flashState) ? 0.25f : 1.0f;
+    auto opacity = (isTimerRunning() && !m_flashState) ? JUCEAppBasics::Theme::Alpha::flashDim : 1.0f;
     // Solid Bar gets a small bit of permanent transparency on top of the flash dimming above,
     // so it reads as a lighter-weight overlay than the opaque Dots & Line look.
     auto ringOpacity = (m_visualization == IndicatorVisualization::SolidBar) ? opacity * 0.85f : opacity;

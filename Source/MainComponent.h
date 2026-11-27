@@ -19,6 +19,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include <Theme.h>
 
 #include "UmsciAppConfiguration.h"
 #include "UmsciExternalControlComponent.h"
@@ -197,7 +198,7 @@ private:
 
             // Background — match the semi-transparent panel background
             g.setColour(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId)
-                                        .withAlpha(0.93f));
+                                        .withAlpha(JUCEAppBasics::Theme::Alpha::panel));
             g.fillRect(b);
 
             // Coloured border line on the content-facing edge — mirrors the panel border
@@ -226,7 +227,7 @@ private:
             constexpr float pillH = 2.0f;
             constexpr float gap   = 5.0f;
 
-            g.setColour(m_highlightColour.withAlpha(0.75f));
+            g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::grip));
             if (m_isLandscape)
             {
                 const float cx = b.getCentreX();

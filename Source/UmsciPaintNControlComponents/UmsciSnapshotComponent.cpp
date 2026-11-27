@@ -17,6 +17,7 @@
  */
 
 #include "UmsciSnapshotComponent.h"
+#include <Theme.h>
 
 UmsciSnapshotComponent::UmsciSnapshotComponent()
 {
@@ -123,7 +124,7 @@ void UmsciSnapshotComponent::paint(juce::Graphics& g)
     const auto stripBounds   = bounds.withLeft(contentWidth);
 
     // ── Panel background ──────────────────────────────────────────────────────
-    g.setColour(findColour(juce::ResizableWindow::backgroundColourId).withAlpha(0.93f));
+    g.setColour(findColour(juce::ResizableWindow::backgroundColourId).withAlpha(JUCEAppBasics::Theme::Alpha::panel));
     g.fillRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f);
 
     // ── Border in highlight colour ─────────────────────────────────────────────
@@ -131,7 +132,7 @@ void UmsciSnapshotComponent::paint(juce::Graphics& g)
     g.drawRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f, 1.5f);
 
     // ── Vertical separator between content and grab strip ─────────────────────
-    g.setColour(m_highlightColour.withAlpha(0.35f));
+    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::separator));
     g.drawVerticalLine(contentWidth, 5.0f, static_cast<float>(getHeight()) - 5.0f);
 
     // ── Content ───────────────────────────────────────────────────────────────
@@ -185,7 +186,7 @@ void UmsciSnapshotComponent::paintContent(juce::Graphics& g, juce::Rectangle<int
     }
     else
     {
-        g.setColour(findColour(juce::Label::textColourId).withAlpha(0.45f));
+        g.setColour(findColour(juce::Label::textColourId).withAlpha(JUCEAppBasics::Theme::Alpha::emptyText));
         g.setFont(juce::Font(juce::FontOptions(bodyFont, juce::Font::plain)));
         g.drawText("No snapshot stored", inner, juce::Justification::centred, true);
     }
@@ -200,7 +201,7 @@ void UmsciSnapshotComponent::paintGrabStrip(juce::Graphics& g, juce::Rectangle<i
     const float cx = static_cast<float>(stripBounds.getCentreX());
     const float cy = static_cast<float>(stripBounds.getCentreY());
 
-    g.setColour(m_highlightColour.withAlpha(0.75f));
+    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::grip));
     for (int i = -1; i <= 1; ++i)
     {
         const auto pill = juce::Rectangle<float>(
