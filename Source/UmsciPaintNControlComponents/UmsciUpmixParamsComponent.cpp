@@ -24,8 +24,11 @@ UmsciUpmixParamsComponent::UmsciUpmixParamsComponent()
     setOpaque(false);
     setInterceptsMouseClicks(true, true);
 
-    m_spreadSlider = std::make_unique<juce::Slider>(juce::Slider::LinearHorizontal,
-                                                    juce::Slider::NoTextBox);
+    // drawn like the crosspoint sliders of Mema.Re (see JUCEAppBasics::CustomLookAndFeel), but without toggling
+    m_spreadSlider = std::make_unique<JUCEAppBasics::ToggleStateSlider>(juce::Slider::LinearHorizontal,
+                                                                        juce::Slider::NoTextBox);
+    m_spreadSlider->setTogglalbe(false);
+    m_spreadSlider->displayValueConverter = [](double value) { return juce::String(value, 2); };
     m_spreadSlider->setRange(0.0, 1.0, 0.0);
     m_spreadSlider->setValue(static_cast<double>(m_spread), juce::dontSendNotification);
     m_spreadSlider->setColour(juce::Slider::thumbColourId, m_highlightColour);
