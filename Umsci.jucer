@@ -308,11 +308,11 @@
       <FILE id="j4rQTY" name="DeviceController.h" compile="0" resource="0"
             file="Source/DeviceController.h"/>
       <FILE id="ruad7x" name="AboutComponent.cpp" compile="1" resource="0"
-            file="Source/AboutComponent.cpp"/>
+            file="submodules/JUCE-AppBasics/Source/AboutComponent.cpp"/>
       <FILE id="vTcKqR" name="AboutComponent.h" compile="0" resource="0"
-            file="Source/AboutComponent.h"/>
-      <FILE id="nutmhe" name="CustomPopupMenuComponent.h" compile="0" resource="0"
-            file="Source/CustomPopupMenuComponent.h"/>
+            file="submodules/JUCE-AppBasics/Source/AboutComponent.h"/>
+      <FILE id="nutmhe" name="CustomAboutItem.h" compile="0" resource="0"
+            file="submodules/JUCE-AppBasics/Source/CustomAboutItem.h"/>
     </GROUP>
   </MAINGROUP>
   <MODULES>

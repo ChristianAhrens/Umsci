@@ -41,7 +41,7 @@
 class UmsciControlComponent;
 class UmsciDiscoveringHintComponent;
 class UmsciConnectingComponent;
-class AboutComponent;
+namespace JUCEAppBasics { class AboutComponent; }
 
 /**
  * @class MainComponent
@@ -331,7 +331,7 @@ private:
     std::unique_ptr<juce::DrawableButton>           m_connectionToggleButton;
 
     std::unique_ptr<juce::DrawableButton>           m_aboutButton;
-    std::unique_ptr<AboutComponent>                 m_aboutComponent;
+    std::unique_ptr<JUCEAppBasics::AboutComponent>                 m_aboutComponent;
 
     std::unique_ptr<UmsciSnapshotComponent>         m_snapshotComponent;
     std::unique_ptr<UmsciUpmixParamsComponent>      m_upmixParamsComponent;

@@ -20,12 +20,12 @@
 
 #include "DeviceController.h"
 
-#include "CustomPopupMenuComponent.h"
+#include <CustomAboutItem.h>
 #include "UmsciControlComponent.h"
 #include "UmsciDiscoveringHintComponent.h"
 #include "UmsciConnectingComponent.h"
 
-#include "AboutComponent.h"
+#include <AboutComponent.h>
 #include "UmsciExternalControlComponent.h"
 #include "UmsciUpmixSettingsComponent.h"
 #include "UmsciPaintNControlComponents/UmsciDbprProjectComponent.h"
@@ -65,12 +65,12 @@ MainComponent::MainComponent()
     m_controlComponent->setVisible(false);
     m_discoverHintComponent->setVisible(true);
 
-    m_aboutComponent = std::make_unique<AboutComponent>(BinaryData::UmsciRect_png, BinaryData::UmsciRect_pngSize);
+    m_aboutComponent = std::make_unique<JUCEAppBasics::AboutComponent>(BinaryData::UmsciRect_png, BinaryData::UmsciRect_pngSize, "https://christianahrens.github.io/Umsci");
     m_aboutButton = std::make_unique<juce::DrawableButton>("About", juce::DrawableButton::ButtonStyle::ImageFitted);
     m_aboutButton->setTooltip(juce::String("About ") + juce::JUCEApplication::getInstance()->getApplicationName());
     m_aboutButton->onClick = [this] {
         juce::PopupMenu aboutMenu;
-        aboutMenu.addCustomItem(1, std::make_unique<CustomAboutItem>(m_aboutComponent.get(), juce::Rectangle<int>(250, 250)), nullptr, juce::String("Info about ") + juce::JUCEApplication::getInstance()->getApplicationName());
+        aboutMenu.addCustomItem(1, std::make_unique<JUCEAppBasics::CustomAboutItem>(m_aboutComponent.get(), juce::Rectangle<int>(250, 250)), nullptr, juce::String("Info about ") + juce::JUCEApplication::getInstance()->getApplicationName());
         aboutMenu.showMenuAsync(juce::PopupMenu::Options());
     };
     m_aboutButton->setAlwaysOnTop(true);
