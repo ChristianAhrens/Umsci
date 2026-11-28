@@ -6,10 +6,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 ### Added
+- Added hover, pressed, focus and disabled states to buttons, sliders, combo boxes, tick boxes and scroll bars, identical in all apps
 
 ### Changed
+- Changed submodule JUCE to tag 9.0.6; replaced the deprecated AlertWindow::showOkCancelBox by AlertWindow::showAsync
+- Changed colours, fonts and sizes of Umsci to come from a central theme in JUCE-AppBasics, without visible change
+- Changed the accent colour to be stored by name in the configuration; an accent colour stored by an earlier version resets to green
+- Changed tooltip, hyperlink and call out border colours to follow the palette, and the highlighted popup menu item to stay readable in both palettes
+- Changed the Spread slider of the upmix parameters to be drawn like the other sliders
 
 ### Fixed
+- Fixed Umsci "Follow host" look and feel not following the OS dark mode
+- Fixed Umsci connecting indicator not repainting after a status change
+- Fixed Umsci layout when the level meter is switched on
+- Fixed Umsci default configuration using the id of the upmix settings as control size
+- Fixed missing spaces in Umsci tooltips and menu titles
+- Fixed undefined return value of isFullscreenEnabled() on iOS, Android and Linux
 
 ## [0.6.3] 2026-09-09
 ### Added

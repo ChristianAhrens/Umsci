@@ -17,6 +17,7 @@
  */
 
 #include "CustomParameterControlConfigDialog.h"
+#include <Theme.h>
 
 
 CustomParameterControlConfigDialog::CustomParameterControlConfigDialog()
@@ -75,7 +76,7 @@ void CustomParameterControlConfigDialog::paint(juce::Graphics& g)
     g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
 
     // Section labels
-    auto font = juce::Font(juce::FontOptions{}.withHeight(13.0f).withStyle("Bold"));
+    auto font = juce::Font(juce::FontOptions{}.withHeight(JUCEAppBasics::Theme::Type::compact).withStyle("Bold"));
     g.setFont(font);
     g.setColour(getLookAndFeel().findColour(juce::TextButton::ColourIds::textColourOnId));
     g.drawText("Connection", kMargin, kMargin, kDialogWidth - 2 * kMargin, 16,

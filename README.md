@@ -14,6 +14,12 @@ Full code documentation available at [![Documentation](https://img.shields.io/ba
 |Linux makefile| [![Build status](https://github.com/ChristianAhrens/Umsci/actions/workflows/ci-umsci-linux.yml/badge.svg?branch=main)](https://github.com/ChristianAhrens/Umsci/actions/workflows/ci-umsci-linux.yml) |
 |Unit Tests| [![Unit Tests](https://github.com/ChristianAhrens/Umsci/actions/workflows/ci-umsci-tests.yml/badge.svg?branch=main)](https://github.com/ChristianAhrens/Umsci/actions/workflows/ci-umsci-tests.yml) |
 
+### Releasing
+
+1. Move the `[Unreleased]` entries of `CHANGELOG.md` into a new `[x.y.z] date` section and set `version="x.y.z"` in `Umsci.jucer`.
+2. Tag and push: `git tag x.y.z && git push origin x.y.z` (no `v` prefix).
+3. The *Release* workflow builds, tests and uploads all packages to a **draft** release whose text is the CHANGELOG section plus direct download links. Replace the macOS disk image by a locally signed and notarized one, then publish the draft.
+
 <a name="toc" />
 
 ## Table of contents
@@ -285,7 +291,7 @@ A condensed summary is shown in the panel, e.g. *4 CMP · 52 SPK · 48 SO · 8 F
 
 **Comparing project data to the device**
 
-Once a project is loaded and a processing engine is connected, Umsci continuously compares the project data against the values reported by the device.  If any mismatch is detected, the panel border and a sync-problem icon next to the title begin to **flash** to draw attention.
+Once a project is loaded and a processing engine is connected, Umsci continuously compares the project data against the values reported by the device.  If any mismatch is detected, the panel border and a sync-problem icon (centred over the panel content) begin to **flash** to draw attention.
 
 **Syncing project data to the device**
 
@@ -313,10 +319,10 @@ The snapshot panel (upper of the two) stores and recalls a single upmix transfor
 
 | Button | Action |
 |:-------|:-------|
-| **Store** | Captures the current upmix transform into the panel.  The six parameter values are displayed as a summary. |
+| **Store** | Captures the current upmix transform into the panel.  The values are displayed as a summary of five lines (rotation, scale H/V, height scale H/V, angle stretch, offset X/Y). |
 | **Recall** | Applies the stored snapshot to the upmix indicator.  In *Live* mode the positions are immediately sent to the processing engine. |
 
-The snapshot is held in memory for the session; it is not persisted to the config file.
+The stored snapshot is persisted in the configuration file (`UPMIXSNAPSHOTCONFIG`) and restored at the next start.
 
 ---
 
@@ -522,7 +528,7 @@ Safe-area insets (status bar, home indicator, Dynamic Island, Stage Manager) are
 
 Calling `m_config->triggerConfigurationDump()` serialises the current state; any change on disk automatically calls `onConfigUpdated()` on all registered Watchers.
 
-Persisted settings include: OCP.1 connection parameters, look-and-feel, control colour, control format, control size, upmix transform (rotation, floor H/V scale, height H/V scale, angle stretch, offset X/Y), upmix shape, upmix source start ID, upmix live mode, show-all-sources flag, and MIDI assignments.
+Persisted settings include: OCP.1 connection parameters, look-and-feel, control colour, control format, control size, upmix transform (rotation, floor H/V scale, height H/V scale, angle stretch, offset X/Y), upmix shape, upmix source start ID, upmix live mode, show-all-sources flag, the stored upmix snapshot, and MIDI assignments.
 
 <a name="midi-control-internals" />
 

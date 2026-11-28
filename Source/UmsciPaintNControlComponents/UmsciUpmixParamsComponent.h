@@ -20,6 +20,8 @@
 
 #include <JuceHeader.h>
 
+#include <ToggleStateSlider.h>
+
 /**
  * @class UmsciUpmixParamsComponent
  * @brief Floating left-side panel for batch-controlling Positioning_SourceSpread and
@@ -129,7 +131,7 @@ private:
 
     bool m_suppressCallbacks = false;
 
-    std::unique_ptr<juce::Slider>     m_spreadSlider;
+    std::unique_ptr<JUCEAppBasics::ToggleStateSlider> m_spreadSlider;
     std::unique_ptr<juce::TextButton> m_delayModeOff;
     std::unique_ptr<juce::TextButton> m_delayModeTight;
     std::unique_ptr<juce::TextButton> m_delayModeFull;

@@ -23,12 +23,12 @@
 
 /**
  * @class UmsciDiscoveringHintComponent
- * @brief Fullscreen overlay shown when no DS100 connection has been configured yet.
+ * @brief Fullscreen overlay shown while there is no connection to the DS100.
  *
- * Displayed by `MainComponent` in place of `UmsciControlComponent` while the
- * application is in `DeviceController::State::Disconnected` and no target IP has
- * been set.  Contains a simple label prompting the user to open the connection
- * settings dialog.
+ * Displayed by `MainComponent` in place of `UmsciControlComponent` whenever the
+ * application is in `DeviceController::State::Disconnected`.  Contains a simple
+ * label prompting the user to toggle on the connection with the parameters
+ * specified in the settings.
  */
 class UmsciDiscoveringHintComponent :   public juce::Component
 {

@@ -20,12 +20,12 @@
 
 #include "DeviceController.h"
 
-#include "CustomPopupMenuComponent.h"
+#include <CustomAboutItem.h>
 #include "UmsciControlComponent.h"
 #include "UmsciDiscoveringHintComponent.h"
 #include "UmsciConnectingComponent.h"
 
-#include "AboutComponent.h"
+#include <AboutComponent.h>
 #include "UmsciExternalControlComponent.h"
 #include "UmsciUpmixSettingsComponent.h"
 #include "UmsciPaintNControlComponents/UmsciDbprProjectComponent.h"
@@ -65,12 +65,12 @@ MainComponent::MainComponent()
     m_controlComponent->setVisible(false);
     m_discoverHintComponent->setVisible(true);
 
-    m_aboutComponent = std::make_unique<AboutComponent>(BinaryData::UmsciRect_png, BinaryData::UmsciRect_pngSize);
+    m_aboutComponent = std::make_unique<JUCEAppBasics::AboutComponent>(BinaryData::UmsciRect_png, BinaryData::UmsciRect_pngSize, "https://christianahrens.github.io/Umsci");
     m_aboutButton = std::make_unique<juce::DrawableButton>("About", juce::DrawableButton::ButtonStyle::ImageFitted);
-    m_aboutButton->setTooltip(juce::String("About") + juce::JUCEApplication::getInstance()->getApplicationName());
+    m_aboutButton->setTooltip(juce::String("About ") + juce::JUCEApplication::getInstance()->getApplicationName());
     m_aboutButton->onClick = [this] {
         juce::PopupMenu aboutMenu;
-        aboutMenu.addCustomItem(1, std::make_unique<CustomAboutItem>(m_aboutComponent.get(), juce::Rectangle<int>(250, 250)), nullptr, juce::String("Info about") + juce::JUCEApplication::getInstance()->getApplicationName());
+        aboutMenu.addCustomItem(1, std::make_unique<JUCEAppBasics::CustomAboutItem>(m_aboutComponent.get(), juce::Rectangle<int>(250, 250)), nullptr, juce::String("Info about ") + juce::JUCEApplication::getInstance()->getApplicationName());
         aboutMenu.showMenuAsync(juce::PopupMenu::Options());
     };
     m_aboutButton->setAlwaysOnTop(true);
@@ -102,11 +102,9 @@ MainComponent::MainComponent()
     m_settingsItems[UmsciSettingsOption::ControlFormat_9point1] = std::make_pair(std::string("9.1 Surround"), 0);
     m_settingsItems[UmsciSettingsOption::ControlFormat_9point1point6] = std::make_pair(juce::AudioChannelSet::create9point1point6().getDescription().toStdString(), 0);
     // default panning colour is green
-    m_settingsItems[UmsciSettingsOption::ControlColour_Green] = std::make_pair("Green", 1);
-    m_settingsItems[UmsciSettingsOption::ControlColour_Red] = std::make_pair("Red", 0);
-    m_settingsItems[UmsciSettingsOption::ControlColour_Blue] = std::make_pair("Blue", 0);
-    m_settingsItems[UmsciSettingsOption::ControlColour_Pink] = std::make_pair("Anni Pink", 0);
-    m_settingsItems[UmsciSettingsOption::ControlColour_Laser] = std::make_pair("Laser", 0);
+    // default accent colour is green
+    for (auto i = 0; i < JUCEAppBasics::Theme::numAccentColours; ++i)
+        m_settingsItems[UmsciSettingsOption::ControlColour_First + i] = std::make_pair(JUCEAppBasics::Theme::getAccentMenuName(JUCEAppBasics::Theme::getAccentColourByIndex(i)).toStdString(), 0 == i ? 1 : 0);
     // connection settings
     m_settingsItems[UmsciSettingsOption::ConnectionSettings] = std::make_pair("Connection settings...", 0);
     // upmix settings
@@ -500,7 +498,7 @@ MainComponent::MainComponent()
         {
             DeviceController::getInstance()->SetObjectValue(
                 DeviceController::RemoteObject(
-                    DeviceController::RemoteObject::Positioning_SourceSpread,
+                    DeviceController::RemoteObject::RemObjIdent::Positioning_SourceSpread,
                     DeviceController::RemObjAddr(id, DeviceController::RemObjAddr::sc_INV),
                     NanoOcp1::Variant(spread)));
         }
@@ -515,7 +513,7 @@ MainComponent::MainComponent()
         {
             DeviceController::getInstance()->SetObjectValue(
                 DeviceController::RemoteObject(
-                    DeviceController::RemoteObject::Positioning_SourceDelayMode,
+                    DeviceController::RemoteObject::RemObjIdent::Positioning_SourceDelayMode,
                     DeviceController::RemObjAddr(id, DeviceController::RemObjAddr::sc_INV),
                     NanoOcp1::Variant(modeUint16)));
         }
@@ -683,9 +681,9 @@ void MainComponent::resized()
         {
             auto leftButtons  = safeBounds.removeFromLeft(36);
             auto rightButtons = safeBounds.removeFromLeft(36);
-            m_aboutButton->setBounds(leftButtons.removeFromTop(35).removeFromBottom(30));
-            m_settingsButton->setBounds(leftButtons.removeFromTop(35).removeFromBottom(30));
-            m_connectionToggleButton->setBounds(rightButtons.removeFromTop(35).removeFromBottom(30));
+            m_aboutButton->setBounds(leftButtons.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
+            m_settingsButton->setBounds(leftButtons.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
+            m_connectionToggleButton->setBounds(rightButtons.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
         }
     }
 }
@@ -890,8 +888,8 @@ void MainComponent::handleSettingsLookAndFeelMenuResult(int selectedId)
     {
     case UmsciSettingsOption::LookAndFeel_FollowHost:
         setSettingsItemsCheckState(1, 0, 0);
-        if (onPaletteStyleChange && m_settingsHostLookAndFeelId != -1)
-            onPaletteStyleChange(m_settingsHostLookAndFeelId, false);
+        if (onPaletteStyleChange)
+            onPaletteStyleChange(JUCEAppBasics::CustomLookAndFeel::PS_Dark, true); // style is determined by the host's dark mode setting
         break;
     case UmsciSettingsOption::LookAndFeel_Dark:
         setSettingsItemsCheckState(0, 1, 0);
@@ -911,41 +909,17 @@ void MainComponent::handleSettingsLookAndFeelMenuResult(int selectedId)
 
 void MainComponent::handleSettingsControlColourMenuResult(int selectedId)
 {
-    // helper internal function to avoid code clones
-    std::function<void(int, int, int, int, int)> setSettingsItemsCheckState = [=](int green, int red, int blue, int pink, int laser) {
-        m_settingsItems[UmsciSettingsOption::ControlColour_Green].second = green;
-        m_settingsItems[UmsciSettingsOption::ControlColour_Red].second = red;
-        m_settingsItems[UmsciSettingsOption::ControlColour_Blue].second = blue;
-        m_settingsItems[UmsciSettingsOption::ControlColour_Pink].second = pink;
-        m_settingsItems[UmsciSettingsOption::ControlColour_Laser].second = laser;
-    };
-
-    switch (selectedId)
+    // the settings menu entries are in the order of JUCEAppBasics::Theme::AccentColour
+    const auto index = selectedId - UmsciSettingsOption::ControlColour_First;
+    if (0 > index || JUCEAppBasics::Theme::numAccentColours <= index)
     {
-    case UmsciSettingsOption::ControlColour_Green:
-        setSettingsItemsCheckState(1, 0, 0, 0, 0);
-        setControlColour(juce::Colours::forestgreen);
-        break;
-    case UmsciSettingsOption::ControlColour_Red:
-        setSettingsItemsCheckState(0, 1, 0, 0, 0);
-        setControlColour(juce::Colours::orangered);
-        break;
-    case UmsciSettingsOption::ControlColour_Blue:
-        setSettingsItemsCheckState(0, 0, 1, 0, 0);
-        setControlColour(juce::Colours::dodgerblue);
-        break;
-    case UmsciSettingsOption::ControlColour_Pink:
-        setSettingsItemsCheckState(0, 0, 0, 1, 0);
-        setControlColour(juce::Colours::deeppink);
-        break;
-    case UmsciSettingsOption::ControlColour_Laser:
-        setSettingsItemsCheckState(0, 0, 0, 0, 1);
-        setControlColour(juce::Colour(0xd1, 0xff, 0x4f));
-        break;
-    default:
         jassertfalse; // unknown id fed in unintentionally ?!
-        break;
+        return;
     }
+
+    for (auto i = 0; i < JUCEAppBasics::Theme::numAccentColours; ++i)
+        m_settingsItems[UmsciSettingsOption::ControlColour_First + i].second = (i == index) ? 1 : 0;
+    setControlColour(JUCEAppBasics::Theme::getAccentColour(JUCEAppBasics::Theme::getAccentColourByIndex(index)));
 }
 
 void MainComponent::handleSettingsFullscreenModeToggleResult()
@@ -1083,22 +1057,7 @@ void MainComponent::setControlColour(const juce::Colour& controlColour)
 
 void MainComponent::applyControlColour()
 {
-    auto customLookAndFeel = dynamic_cast<JUCEAppBasics::CustomLookAndFeel*>(&getLookAndFeel());
-    if (customLookAndFeel)
-    {
-        switch (customLookAndFeel->getPaletteStyle())
-        {
-        case JUCEAppBasics::CustomLookAndFeel::PS_Light:
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringPeakColourId, m_controlColour.brighter());
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId, m_controlColour);
-            break;
-        case JUCEAppBasics::CustomLookAndFeel::PS_Dark:
-        default:
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringPeakColourId, m_controlColour.darker());
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId, m_controlColour);
-            break;
-        }
-    }
+    JUCEAppBasics::CustomLookAndFeel::applyAccentColour(getLookAndFeel(), m_controlColour);
 
     if (m_dbprProjectComponent)
         m_dbprProjectComponent->setHighlightColour(m_controlColour);
@@ -1160,7 +1119,7 @@ void MainComponent::performConfigurationDump()
         for (int i = UmsciSettingsOption::ControlColour_First; i <= UmsciSettingsOption::ControlColour_Last; i++)
         {
             if (m_settingsItems[i].second == 1)
-                controlColourXmlElmement->addTextElement(juce::String(i));
+                controlColourXmlElmement->addTextElement(JUCEAppBasics::Theme::getAccentName(JUCEAppBasics::Theme::getAccentColourByIndex(i - UmsciSettingsOption::ControlColour_First)));
         }
         visuConfigXmlElement->addChildElement(controlColourXmlElmement.release());
 
@@ -1417,8 +1376,9 @@ void MainComponent::onConfigUpdated()
         auto controlColourXmlElement = visuConfigState->getChildByName(UmsciAppConfiguration::getTagName(UmsciAppConfiguration::TagID::CONTROLCOLOUR));
         if (controlColourXmlElement)
         {
-            auto controlColourSettingsOptionId = controlColourXmlElement->getAllSubText().getIntValue();
-            handleSettingsControlColourMenuResult(controlColourSettingsOptionId);
+            // the accent colour is persisted by name; an unknown value (e.g. a value of an older version) falls back to the default
+            const auto accent = JUCEAppBasics::Theme::findAccentByName(controlColourXmlElement->getAllSubText().trim()).value_or(JUCEAppBasics::Theme::AccentColour::Green);
+            handleSettingsControlColourMenuResult(UmsciSettingsOption::ControlColour_First + static_cast<int>(accent));
         }
 
         auto controlFormatXmlElement = visuConfigState->getChildByName(UmsciAppConfiguration::getTagName(UmsciAppConfiguration::TagID::CONTROLFORMAT));
@@ -1688,6 +1648,9 @@ bool MainComponent::isFullscreenEnabled()
 
     jassertfalse;
     return false;
+#else
+    // iOS, Android and Linux always run fullscreen/kiosk (see MainWindow in Main.cpp)
+    return true;
 #endif
 }
 
@@ -2147,9 +2110,9 @@ void MainComponent::syncProjectToDevice()
         const auto addr = DeviceController::RemObjAddr(
             static_cast<std::int16_t>(i), DeviceController::RemObjAddr::sc_INV);
         dc->SetObjectValue(DeviceController::RemoteObject(
-            DeviceController::RemoteObject::MatrixInput_ChannelName, addr, NanoOcp1::Variant(name)));
+            DeviceController::RemoteObject::RemObjIdent::MatrixInput_ChannelName, addr, NanoOcp1::Variant(name)));
         dc->SetObjectValue(DeviceController::RemoteObject(
-            DeviceController::RemoteObject::Positioning_SourceEnable, addr, NanoOcp1::Variant(inputMode)));
+            DeviceController::RemoteObject::RemObjIdent::Positioning_SourceEnable, addr, NanoOcp1::Variant(inputMode)));
     }
 
     // Speaker positions — all 64; unused → all-zero 6DOF
@@ -2159,7 +2122,7 @@ void MainComponent::syncProjectToDevice()
         const bool active = (it != projectData.speakerPositionData.end() && !it->second.isNull());
         const auto& pp = active ? it->second : dbpr::SpeakerPositionData{};
         dc->SetObjectValue(DeviceController::RemoteObject(
-            DeviceController::RemoteObject::Positioning_SpeakerPosition,
+            DeviceController::RemoteObject::RemObjIdent::Positioning_SpeakerPosition,
             DeviceController::RemObjAddr(static_cast<std::int16_t>(i), DeviceController::RemObjAddr::sc_INV),
             NanoOcp1::Variant(
                 NanoOcp1::DataFromAimingAndPosition(
@@ -2179,9 +2142,9 @@ void MainComponent::syncProjectToDevice()
         const auto addr = DeviceController::RemObjAddr(
             static_cast<std::int16_t>(i), DeviceController::RemObjAddr::sc_INV);
         dc->SetObjectValue(DeviceController::RemoteObject(
-            DeviceController::RemoteObject::FunctionGroup_Mode, addr, NanoOcp1::Variant(mode)));
+            DeviceController::RemoteObject::RemObjIdent::FunctionGroup_Mode, addr, NanoOcp1::Variant(mode)));
         dc->SetObjectValue(DeviceController::RemoteObject(
-            DeviceController::RemoteObject::FunctionGroup_Name, addr, NanoOcp1::Variant(name)));
+            DeviceController::RemoteObject::RemObjIdent::FunctionGroup_Name, addr, NanoOcp1::Variant(name)));
     }
 
     // Coordinate mapping settings — all 4 areas; unused → zero points, no flip, empty name
@@ -2202,18 +2165,18 @@ void MainComponent::syncProjectToDevice()
                     NanoOcp1::OCP1DATATYPE_BLOB)));
         };
 
-        sendPos(DeviceController::RemoteObject::CoordinateMappingSettings_P1real,    cm.rp1x, cm.rp1y, cm.rp1z);
-        sendPos(DeviceController::RemoteObject::CoordinateMappingSettings_P2real,    cm.rp2x, cm.rp2y, cm.rp2z);
-        sendPos(DeviceController::RemoteObject::CoordinateMappingSettings_P3real,    cm.rp3x, cm.rp3y, cm.rp3z);
-        sendPos(DeviceController::RemoteObject::CoordinateMappingSettings_P4real,    cm.rp4x, cm.rp4y, cm.rp4z);
-        sendPos(DeviceController::RemoteObject::CoordinateMappingSettings_P1virtual, cm.vp1x, cm.vp1y, cm.vp1z);
-        sendPos(DeviceController::RemoteObject::CoordinateMappingSettings_P3virtual, cm.vp3x, cm.vp3y, cm.vp3z);
+        sendPos(DeviceController::RemoteObject::RemObjIdent::CoordinateMappingSettings_P1real,    cm.rp1x, cm.rp1y, cm.rp1z);
+        sendPos(DeviceController::RemoteObject::RemObjIdent::CoordinateMappingSettings_P2real,    cm.rp2x, cm.rp2y, cm.rp2z);
+        sendPos(DeviceController::RemoteObject::RemObjIdent::CoordinateMappingSettings_P3real,    cm.rp3x, cm.rp3y, cm.rp3z);
+        sendPos(DeviceController::RemoteObject::RemObjIdent::CoordinateMappingSettings_P4real,    cm.rp4x, cm.rp4y, cm.rp4z);
+        sendPos(DeviceController::RemoteObject::RemObjIdent::CoordinateMappingSettings_P1virtual, cm.vp1x, cm.vp1y, cm.vp1z);
+        sendPos(DeviceController::RemoteObject::RemObjIdent::CoordinateMappingSettings_P3virtual, cm.vp3x, cm.vp3y, cm.vp3z);
 
         dc->SetObjectValue(DeviceController::RemoteObject(
-            DeviceController::RemoteObject::CoordinateMappingSettings_Flip, addr,
+            DeviceController::RemoteObject::RemObjIdent::CoordinateMappingSettings_Flip, addr,
             NanoOcp1::Variant(static_cast<std::uint16_t>(active && cm.flip ? 1 : 0))));
         dc->SetObjectValue(DeviceController::RemoteObject(
-            DeviceController::RemoteObject::CoordinateMappingSettings_Name, addr,
+            DeviceController::RemoteObject::RemObjIdent::CoordinateMappingSettings_Name, addr,
             NanoOcp1::Variant(active ? cm.name : std::string{})));
     }
 

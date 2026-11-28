@@ -19,6 +19,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include <Theme.h>
 
 #include "UmsciAppConfiguration.h"
 #include "UmsciExternalControlComponent.h"
@@ -40,7 +41,7 @@
 class UmsciControlComponent;
 class UmsciDiscoveringHintComponent;
 class UmsciConnectingComponent;
-class AboutComponent;
+namespace JUCEAppBasics { class AboutComponent; }
 
 /**
  * @class MainComponent
@@ -157,7 +158,8 @@ public:
     /**
      * @brief Fired when the look-and-feel palette changes, so the host application
      *        (if this is used as a plugin) can update its own colour scheme.
-     * Parameters: (paletteIndex, isDark).
+     * Parameters: (paletteStyle, followLocalStyle). With followLocalStyle = true the
+     *             palette follows the OS dark mode setting and paletteStyle is ignored.
      */
     std::function<void(int, bool)> onPaletteStyleChange;
 
@@ -196,7 +198,7 @@ private:
 
             // Background — match the semi-transparent panel background
             g.setColour(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId)
-                                        .withAlpha(0.93f));
+                                        .withAlpha(JUCEAppBasics::Theme::Alpha::panel));
             g.fillRect(b);
 
             // Coloured border line on the content-facing edge — mirrors the panel border
@@ -225,7 +227,7 @@ private:
             constexpr float pillH = 2.0f;
             constexpr float gap   = 5.0f;
 
-            g.setColour(m_highlightColour.withAlpha(0.75f));
+            g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::grip));
             if (m_isLandscape)
             {
                 const float cx = b.getCentreX();
@@ -325,12 +327,11 @@ private:
 
     std::unique_ptr<juce::DrawableButton>           m_settingsButton;
     std::map<int, std::pair<std::string, int>>      m_settingsItems;
-    int                                             m_settingsHostLookAndFeelId = -1;
 
     std::unique_ptr<juce::DrawableButton>           m_connectionToggleButton;
 
     std::unique_ptr<juce::DrawableButton>           m_aboutButton;
-    std::unique_ptr<AboutComponent>                 m_aboutComponent;
+    std::unique_ptr<JUCEAppBasics::AboutComponent>                 m_aboutComponent;
 
     std::unique_ptr<UmsciSnapshotComponent>         m_snapshotComponent;
     std::unique_ptr<UmsciUpmixParamsComponent>      m_upmixParamsComponent;
