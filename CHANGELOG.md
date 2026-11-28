@@ -5,23 +5,24 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.6.4] 2026-11-28
 ### Added
-- Added hover, pressed, focus and disabled states to buttons, sliders, combo boxes, tick boxes and scroll bars, identical in all apps
+- Buttons, sliders, combo boxes, tick boxes and scroll bars now show hover, pressed, focus and disabled states
 
 ### Changed
-- Changed submodule JUCE to tag 9.0.6; replaced the deprecated AlertWindow::showOkCancelBox by AlertWindow::showAsync
-- Changed colours, fonts and sizes of Umsci to come from a central theme in JUCE-AppBasics, without visible change
-- Changed the accent colour to be stored by name in the configuration; an accent colour stored by an earlier version resets to green
-- Changed tooltip, hyperlink and call out border colours to follow the palette, and the highlighted popup menu item to stay readable in both palettes
-- Changed the Spread slider of the upmix parameters to be drawn like the other sliders
+- Umsci has a consistent look; tooltips, links, popup menus and call outs follow the light or dark palette and stay readable
+- The accent colour is stored by name; an accent colour saved by an earlier version resets to green
+- The Spread slider of the upmix parameters looks like the other sliders
+- Updated to JUCE 9.0.6
 
 ### Fixed
-- Fixed Umsci "Follow host" look and feel not following the OS dark mode
-- Fixed Umsci connecting indicator not repainting after a status change
-- Fixed Umsci layout when the level meter is switched on
-- Fixed Umsci default configuration using the id of the upmix settings as control size
-- Fixed missing spaces in Umsci tooltips and menu titles
-- Fixed undefined return value of isFullscreenEnabled() on iOS, Android and Linux
+- "Follow host" now follows the dark mode of the operating system
+- The connecting indicator is redrawn when the connection status changes
+- The layout is updated when the level meter is switched on
+- A new configuration starts with the correct control size
+- Added missing spaces in tooltips and menu titles
+- Fullscreen detection works on iOS, Android and Linux
 
 ## [0.6.3] 2026-09-09
 ### Added
