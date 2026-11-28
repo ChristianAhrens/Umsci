@@ -14,6 +14,12 @@ Full code documentation available at [![Documentation](https://img.shields.io/ba
 |Linux makefile| [![Build status](https://github.com/ChristianAhrens/Umsci/actions/workflows/ci-umsci-linux.yml/badge.svg?branch=main)](https://github.com/ChristianAhrens/Umsci/actions/workflows/ci-umsci-linux.yml) |
 |Unit Tests| [![Unit Tests](https://github.com/ChristianAhrens/Umsci/actions/workflows/ci-umsci-tests.yml/badge.svg?branch=main)](https://github.com/ChristianAhrens/Umsci/actions/workflows/ci-umsci-tests.yml) |
 
+### Releasing
+
+1. Move the `[Unreleased]` entries of `CHANGELOG.md` into a new `[x.y.z] date` section and set `version="x.y.z"` in `Umsci.jucer`.
+2. Tag and push: `git tag x.y.z && git push origin x.y.z` (no `v` prefix).
+3. The *Release* workflow builds, tests and uploads all packages to a **draft** release whose text is the CHANGELOG section plus direct download links. Replace the macOS disk image by a locally signed and notarized one, then publish the draft.
+
 <a name="toc" />
 
 ## Table of contents
