@@ -5,17 +5,19 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.7.0] 2026-11-29
 ### Added
 - Linux: deb (Debian, Ubuntu, Raspberry Pi OS) and rpm (Fedora, openSUSE) packages for x64 and arm64 that install the required libraries by themselves and add Umsci with its icon to the application menu
 
 ### Changed
-- Linux downloads are packages instead of zip files with a script to install the dependencies
 - Redesigned controls: rounded buttons, sliders, combo boxes, text fields (also in dialogs), tabs and tree views, shared with Mema, Mema.Mo and Mema.Re
 - The toolbar buttons in the upper left corner sit on a see-through plate
 - Panels and the parameter strip divider are recessed rounded boxes with a neutral outline; the accent stays on the indicator, the soundobjects and the level shapes
 - The level meter shows faint rings with dB labels (-12, -24, -48, -96 dB over the range of -120 to 0 dB) for the floor and the height ring, each with its own labels on a line tilted to one side
 - The rings and spokes of the level meter, the "Normal / Height" annotation and the sound object numbers are neutral and readable; "Re-fit to bounding cube" is a normal button
 - The hint to double-click the upmix indicator has a backdrop and no longer disappears into the scene
+- Linux downloads are packages instead of zip files with a script to install the dependencies
 
 ## [0.6.4] 2026-11-28
 ### Added
