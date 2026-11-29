@@ -134,9 +134,22 @@ jobs:
           for f in *Setup_v${{ env.TAG }}.0.exe; do mv "$f" "${f%.0.exe}.exe"; done
           gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber "UmsciSetup_v${{ env.TAG }}.exe"
 
-  linux-arm:
+  # Built natively once per CPU architecture and distribution family (no cross compiling): a binary
+  # only installs on the family it was built on (libcurl symbol versions differ), so .deb packages
+  # (Debian, Ubuntu, Raspberry Pi OS) are built on Ubuntu and .rpm packages (Fedora, openSUSE) in a
+  # Fedora container. The packages pull in the JUCE runtime libraries.
+  linux-deb:
     needs: tests
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: x64
+          - os: ubuntu-24.04-arm
+            name: arm64
+    name: linux-deb-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -165,15 +178,63 @@ jobs:
         run: |
           cd Resources/Deployment/Linux
           chmod +x build_Umsci.sh
-          ./build_Umsci.sh
+          ./build_Umsci.sh $(nproc)
 
-      # Same package contents as Resources/Deployment/Linux/create_release_packages.sh
-      - name: Package
+      - name: Package (deb)
         run: |
-          cp Builds/LinuxMakefile/build/Umsci Umsci
-          zip -j "Umsci_v${{ env.TAG }}.zip" Umsci CHANGELOG.md LICENSE Resources/Deployment/Linux/get_dependencies_RaspberryPIOS.sh
+          chmod +x Resources/Deployment/Linux/create_linux_package.sh
+          Resources/Deployment/Linux/create_linux_package.sh Umsci Builds/LinuxMakefile/build/Umsci "${{ env.TAG }}" packages deb
 
-      - name: Upload release asset
+      - name: Upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber "Umsci_v${{ env.TAG }}.zip"
+        run: gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber packages/*_v${{ env.TAG }}_Linux-${{ matrix.name }}.deb
+
+  linux-rpm:
+    needs: tests
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: x64
+          - os: ubuntu-24.04-arm
+            name: arm64
+    name: linux-rpm-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    container: fedora:latest
+    steps:
+      # git first, so that checkout fetches the submodules with git instead of the REST API
+      - name: Install JUCE build dependencies
+        run: |
+          dnf install -y \
+            gcc-c++ make git rpm-build gh \
+            alsa-lib-devel pipewire-jack-audio-connection-kit-devel ladspa-devel \
+            libcurl-devel freetype-devel fontconfig-devel \
+            libX11-devel libXcomposite-devel libXcursor-devel libXext-devel libXinerama-devel \
+            libXrandr-devel libXrender-devel webkit2gtk4.1-devel \
+            mesa-libGL-devel mesa-libGLU-devel
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          submodules: recursive
+
+      - name: Build
+        run: |
+          cd Resources/Deployment/Linux
+          chmod +x build_Umsci.sh
+          ./build_Umsci.sh $(nproc)
+
+      - name: Package (rpm)
+        run: |
+          chmod +x Resources/Deployment/Linux/create_linux_package.sh
+          Resources/Deployment/Linux/create_linux_package.sh Umsci Builds/LinuxMakefile/build/Umsci "${{ env.TAG }}" packages rpm
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber packages/*_v${{ env.TAG }}_Linux-${{ matrix.name }}.rpm

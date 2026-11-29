@@ -5,7 +5,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Linux: deb (Debian, Ubuntu, Raspberry Pi OS) and rpm (Fedora, openSUSE) packages for x64 and arm64 that install the required libraries by themselves and add Umsci with its icon to the application menu
+
 ### Changed
+- Linux downloads are packages instead of zip files with a script to install the dependencies
 - Redesigned controls: rounded buttons, sliders, combo boxes, text fields (also in dialogs), tabs and tree views, shared with Mema, Mema.Mo and Mema.Re
 - The toolbar buttons in the upper left corner sit on a see-through plate
 - Panels and the parameter strip divider are recessed rounded boxes with a neutral outline; the accent stays on the indicator, the soundobjects and the level shapes
