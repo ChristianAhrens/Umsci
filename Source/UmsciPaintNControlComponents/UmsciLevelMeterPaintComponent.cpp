@@ -19,6 +19,20 @@
 #include "UmsciLevelMeterPaintComponent.h"
 
 #include <CustomLookAndFeel.h>
+#include <Theme.h>
+
+#include <array>
+
+namespace
+{
+/** The levels of the scale rings in dB; the outer circle (0 dB) is the reference circle itself. */
+constexpr std::array<int, 4> kRingDbs { -12, -24, -48, -96 };
+
+float ringFactor(int dB)
+{
+    return (static_cast<float>(dB) - UmsciLevelMeterPaintComponent::kMindB) / (-UmsciLevelMeterPaintComponent::kMindB);
+}
+}
 
 
 UmsciLevelMeterPaintComponent::UmsciLevelMeterPaintComponent()
@@ -135,6 +149,43 @@ void UmsciLevelMeterPaintComponent::paint(juce::Graphics& g)
 
     if (!m_heightRing.channels.empty())
         paintMeterRing(g, m_heightRing);
+
+    // the dB labels of the two rings sit on lines that are tilted to opposite sides of the vertical,
+    // so that they do not overlap where the rings are close to each other
+    paintRingLabels(g, m_floorRing, kLabelLineTiltDegrees);
+    if (!m_heightRing.channels.empty())
+        paintRingLabels(g, m_heightRing, -kLabelLineTiltDegrees);
+}
+
+void UmsciLevelMeterPaintComponent::paintRingLabels(juce::Graphics& g, const MeterRing& ring, float tiltDegrees) const
+{
+    if (ring.channels.empty() || ring.meterRadius < 1.0f)
+        return;
+
+    const auto fontHeight = juce::jlimit(JUCEAppBasics::Theme::Type::visuCaption, 14.0f, 0.03f * 2.0f * ring.meterRadius);
+    const auto labelHeight = fontHeight + 2.0f;
+    g.setFont(fontHeight);
+    g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText));
+
+    // positive tilt: line leans to the right of the vertical, the labels are to the right of it; negative: to the left
+    const auto tiltRad = juce::degreesToRadians(tiltDegrees);
+    const auto direction = juce::Point<float>(std::sin(tiltRad), -std::cos(tiltRad));
+    const auto toTheRight = tiltDegrees >= 0.0f;
+
+    // only where there is room for the label, from the outer circle inwards
+    auto lastPoint = m_centre + direction * (ring.meterRadius + labelHeight);
+    for (const auto dB : kRingDbs)
+    {
+        const auto point = m_centre + direction * (ring.meterRadius * ringFactor(dB));
+        if (lastPoint.getDistanceFrom(point) >= labelHeight)
+        {
+            const auto area = toTheRight
+                ? juce::Rectangle<float>(point.x + 3.0f, point.y, 28.0f, labelHeight)
+                : juce::Rectangle<float>(point.x - 31.0f, point.y, 28.0f, labelHeight);
+            g.drawText(juce::String(dB), area, toTheRight ? juce::Justification::centredLeft : juce::Justification::centredRight);
+            lastPoint = point;
+        }
+    }
 }
 
 void UmsciLevelMeterPaintComponent::paintMeterRing(juce::Graphics& g, const MeterRing& ring) const
@@ -147,10 +198,21 @@ void UmsciLevelMeterPaintComponent::paintMeterRing(juce::Graphics& g, const Mete
     auto holdColour = getLookAndFeel()
         .findColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringHoldColourId);
 
+    // the reference circle and the spokes are scale helpers, drawn neutral so that the level shapes carry the accent
+    const auto gridColour = getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId);
+
     // --- 1. Reference circle (always visible) ---
-    g.setColour(rmsColour.withAlpha(0.40f));
+    g.setColour(gridColour.withMultipliedAlpha(2.0f * JUCEAppBasics::Theme::Alpha::separator));
     g.drawEllipse(m_centre.x - ring.meterRadius, m_centre.y - ring.meterRadius,
                   ring.meterRadius * 2.0f, ring.meterRadius * 2.0f, 1.0f);
+
+    // faint rings at the levels of the scale, each meter ring has its own
+    g.setColour(gridColour.withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
+    for (const auto dB : kRingDbs)
+    {
+        const auto r = ring.meterRadius * ringFactor(dB);
+        g.drawEllipse(m_centre.x - r, m_centre.y - r, r * 2.0f, r * 2.0f, 1.0f);
+    }
 
     // Pre-compute per-channel vectors:
     //   centerToMax = centre − maxPoint  (points from edge back to centre)
@@ -176,7 +238,7 @@ void UmsciLevelMeterPaintComponent::paintMeterRing(juce::Graphics& g, const Mete
     }
 
     // --- 2. Static spoke lines: centre → maxPoint (channel direction markers) ---
-    g.setColour(rmsColour.withAlpha(0.35f));
+    g.setColour(gridColour.withMultipliedAlpha(2.0f * JUCEAppBasics::Theme::Alpha::separator));
     for (size_t i = 0; i < ring.channels.size(); ++i)
     {
         if (!vecs[i].valid)

@@ -8,6 +8,16 @@ on:
   push:
     tags:
       - '[0-9]+.[0-9]+.[0-9]+'
+  # Re-run for a tag that already exists (e.g. after fixing this workflow, which the tag still
+  # has in its old form):  gh workflow run release.yml --ref develop -f tag=1.2.3
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag x.y.z to build the draft release for'
+        required: true
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 permissions:
   contents: write
@@ -20,10 +30,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
 
       - name: Check that the tag matches CHANGELOG.md and the Umsci.jucer version
         run: |
-          tag="${{ github.ref_name }}"
+          tag="${{ env.TAG }}"
           latest="$(scripts/release-notes.sh --latest)"
           if [ "$latest" != "$tag" ]; then
             echo "::error::Tag $tag does not match the latest released section of CHANGELOG.md ($latest). Move the Unreleased entries into a [$tag] section first."
@@ -41,19 +53,19 @@ jobs:
       # are fixed by tag and file name, so they can be written before the assets are uploaded.
       - name: Compose the release text
         run: |
-          scripts/release-notes.sh "${{ github.ref_name }}" > release-notes.md
+          scripts/release-notes.sh "${{ env.TAG }}" > release-notes.md
           echo >> release-notes.md
-          sed -e "s|@TAG@|${{ github.ref_name }}|g" -e "s|@REPO@|${{ github.repository }}|g" \
+          sed -e "s|@TAG@|${{ env.TAG }}|g" -e "s|@REPO@|${{ github.repository }}|g" \
             .github/release-downloads.md >> release-notes.md
 
       - name: Create draft GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release view "${{ github.ref_name }}" --repo "${{ github.repository }}" ||
-          gh release create "${{ github.ref_name }}"
+          gh release view "${{ env.TAG }}" --repo "${{ github.repository }}" ||
+          gh release create "${{ env.TAG }}"
           --repo "${{ github.repository }}"
-          --title "v${{ github.ref_name }}"
+          --title "v${{ env.TAG }}"
           --notes-file release-notes.md
           --draft
 
@@ -69,6 +81,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ env.TAG }}
           submodules: recursive
 
       # makeDmgIcon.sh needs ImageMagick; create-dmg comes with the submodules.
@@ -83,12 +96,12 @@ jobs:
           ./build_Umsci_CI.sh
           ./create_Umsci-diskimage.sh
           cd ../../..
-          mv Umsci.dmg "Umsci_v${{ github.ref_name }}.dmg"
+          mv Umsci.dmg "Umsci_v${{ env.TAG }}.dmg"
 
       - name: Upload release asset
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.ref_name }}" --repo "${{ github.repository }}" --clobber "Umsci_v${{ github.ref_name }}.dmg"
+        run: gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber "Umsci_v${{ env.TAG }}.dmg"
 
   windows:
     needs: tests
@@ -97,6 +110,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ env.TAG }}
           submodules: recursive
 
       - name: Install Inno Setup if missing
@@ -115,15 +129,32 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.ref_name }}" --repo "${{ github.repository }}" --clobber "UmsciSetup_v${{ github.ref_name }}.exe"
+        run: |
+          # Inno Setup names the installer after the four-part exe version (x.y.z.0)
+          for f in *Setup_v${{ env.TAG }}.0.exe; do mv "$f" "${f%.0.exe}.exe"; done
+          gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber "UmsciSetup_v${{ env.TAG }}.exe"
 
-  linux-arm:
+  # Built natively once per CPU architecture and distribution family (no cross compiling): a binary
+  # only installs on the family it was built on (libcurl symbol versions differ), so .deb packages
+  # (Debian, Ubuntu, Raspberry Pi OS) are built on Ubuntu and .rpm packages (Fedora, openSUSE) in a
+  # Fedora container. The packages pull in the JUCE runtime libraries.
+  linux-deb:
     needs: tests
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: x64
+          - os: ubuntu-24.04-arm
+            name: arm64
+    name: linux-deb-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ env.TAG }}
           submodules: recursive
 
       - name: Install JUCE build dependencies
@@ -147,15 +178,63 @@ jobs:
         run: |
           cd Resources/Deployment/Linux
           chmod +x build_Umsci.sh
-          ./build_Umsci.sh
+          ./build_Umsci.sh $(nproc)
 
-      # Same package contents as Resources/Deployment/Linux/create_release_packages.sh
-      - name: Package
+      - name: Package (deb)
         run: |
-          cp Builds/LinuxMakefile/build/Umsci Umsci
-          zip -j "Umsci_v${{ github.ref_name }}.zip" Umsci CHANGELOG.md LICENSE Resources/Deployment/Linux/get_dependencies_RaspberryPIOS.sh
+          chmod +x Resources/Deployment/Linux/create_linux_package.sh
+          Resources/Deployment/Linux/create_linux_package.sh Umsci Builds/LinuxMakefile/build/Umsci "${{ env.TAG }}" packages deb
 
-      - name: Upload release asset
+      - name: Upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.ref_name }}" --repo "${{ github.repository }}" --clobber "Umsci_v${{ github.ref_name }}.zip"
+        run: gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber packages/*_v${{ env.TAG }}_Linux-${{ matrix.name }}.deb
+
+  linux-rpm:
+    needs: tests
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: x64
+          - os: ubuntu-24.04-arm
+            name: arm64
+    name: linux-rpm-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    container: fedora:latest
+    steps:
+      # git first, so that checkout fetches the submodules with git instead of the REST API
+      - name: Install JUCE build dependencies
+        run: |
+          dnf install -y \
+            gcc-c++ make git rpm-build gh \
+            alsa-lib-devel pipewire-jack-audio-connection-kit-devel ladspa-devel \
+            libcurl-devel freetype-devel fontconfig-devel \
+            libX11-devel libXcomposite-devel libXcursor-devel libXext-devel libXinerama-devel \
+            libXrandr-devel libXrender-devel webkit2gtk4.1-devel \
+            mesa-libGL-devel mesa-libGLU-devel
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          submodules: recursive
+
+      - name: Build
+        run: |
+          cd Resources/Deployment/Linux
+          chmod +x build_Umsci.sh
+          ./build_Umsci.sh $(nproc)
+
+      - name: Package (rpm)
+        run: |
+          chmod +x Resources/Deployment/Linux/create_linux_package.sh
+          Resources/Deployment/Linux/create_linux_package.sh Umsci Builds/LinuxMakefile/build/Umsci "${{ env.TAG }}" packages rpm
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber packages/*_v${{ env.TAG }}_Linux-${{ matrix.name }}.rpm

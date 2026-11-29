@@ -34,7 +34,8 @@ UmsciUpmixIndicatorPaintNControlComponent::~UmsciUpmixIndicatorPaintNControlComp
 void UmsciUpmixIndicatorPaintNControlComponent::paint(juce::Graphics &g)
 {
     auto indicatorColour = getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId);
-    auto labelColour = getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId);
+    // the labels sit on the accent fill of the dots, so they use the text colour that suits the accent
+    auto labelColour = getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::StateTextOnAccentColourId);
     auto font = juce::Font(juce::FontOptions(m_subCircleRadius * 1.1f, juce::Font::plain));
     g.setFont(font);
 
@@ -79,8 +80,8 @@ void UmsciUpmixIndicatorPaintNControlComponent::paint(juce::Graphics &g)
     if (!m_renderedFloorPositions.empty())
     {
         g.setFont(juce::Font(juce::FontOptions(12.0f * getControlsSizeMultiplier(), juce::Font::plain)));
-        g.setColour(indicatorColour);
-        g.setOpacity(opacity);
+        // the annotation is secondary text, not part of the controlled indicator
+        g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText * opacity));
 
         auto bounds = getLocalBounds().toFloat();
         auto lineHeight = 16.0f * getControlsSizeMultiplier();
@@ -119,12 +120,12 @@ void UmsciUpmixIndicatorPaintNControlComponent::paint(juce::Graphics &g)
 
     // draw re-fit button in upper-right corner
     {
+        // an action, not a state: a normal text button
         auto refitBounds = getRefitButtonBounds();
-        g.setColour(indicatorColour);
-        g.setOpacity(1.0f);
-        g.fillRoundedRectangle(refitBounds.toFloat(), 4.0f);
+        g.setColour(getLookAndFeel().findColour(juce::TextButton::buttonColourId));
+        g.fillRoundedRectangle(refitBounds.toFloat(), static_cast<float>(JUCEAppBasics::Theme::Size::controlRadius));
         g.setFont(juce::Font(juce::FontOptions(11.0f * std::min(getControlsSizeMultiplier(), 1.5f), juce::Font::plain)));
-        g.setColour(labelColour);
+        g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
         g.drawFittedText("Re-fit to\nbounding cube", refitBounds.reduced(4), juce::Justification::centred, 2);
     }
 
@@ -137,11 +138,18 @@ void UmsciUpmixIndicatorPaintNControlComponent::paint(juce::Graphics &g)
         auto hintText = m_liveMode
             ? juce::String("External position changes detected. Double-click the upmix indicator to apply its current positions.")
             : juce::String("Double-click the upmix indicator to change sound object positions to match it.");
-        g.drawFittedText(
-            hintText,
-            getLocalBounds().reduced(getLocalBounds().getWidth() / 5),
-            juce::Justification::centred,
-            4);
+
+        // on a backdrop, so that the text stays readable over the rings and loudspeakers it lies on
+        const auto textArea = getLocalBounds().reduced(getLocalBounds().getWidth() / 5).toFloat();
+        juce::AttributedString attributedHint;
+        attributedHint.setJustification(juce::Justification::centred);
+        attributedHint.append(hintText, g.getCurrentFont(), indicatorColour);
+        juce::TextLayout hintLayout;
+        hintLayout.createLayout(attributedHint, textArea.getWidth());
+        const auto hintBounds = juce::Rectangle<float>(textArea.getWidth(), hintLayout.getHeight()).withCentre(textArea.getCentre());
+        g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceTrackColourId).withAlpha(JUCEAppBasics::Theme::Alpha::panel));
+        g.fillRoundedRectangle(hintBounds.expanded(static_cast<float>(JUCEAppBasics::Theme::Space::l)), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
+        hintLayout.draw(g, hintBounds);
     }
 }
 

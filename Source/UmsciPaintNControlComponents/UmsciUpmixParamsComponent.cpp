@@ -17,6 +17,7 @@
  */
 
 #include "UmsciUpmixParamsComponent.h"
+#include <CustomLookAndFeel.h>
 #include <Theme.h>
 
 UmsciUpmixParamsComponent::UmsciUpmixParamsComponent()
@@ -229,13 +230,13 @@ void UmsciUpmixParamsComponent::paint(juce::Graphics& g)
     const auto contentBounds = bounds.withWidth(contentWidth);
     const auto stripBounds   = bounds.withLeft(contentWidth);
 
-    g.setColour(findColour(juce::ResizableWindow::backgroundColourId).withAlpha(JUCEAppBasics::Theme::Alpha::panel));
-    g.fillRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f);
+    g.setColour(findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceTrackColourId).withAlpha(JUCEAppBasics::Theme::Alpha::panel));
+    g.fillRoundedRectangle(bounds.toFloat().reduced(1.0f), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
 
-    g.setColour(m_highlightColour);
-    g.drawRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f, 1.5f);
+    g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId));
+    g.drawRoundedRectangle(bounds.toFloat().reduced(1.0f), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius), static_cast<float>(JUCEAppBasics::Theme::Size::hairline));
 
-    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::separator));
+    g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
     g.drawVerticalLine(contentWidth, 5.0f, static_cast<float>(getHeight()) - 5.0f);
 
     paintContent(g, contentBounds);
@@ -317,7 +318,7 @@ void UmsciUpmixParamsComponent::paintGrabStrip(juce::Graphics& g, juce::Rectangl
     const float cx = static_cast<float>(stripBounds.getCentreX());
     const float cy = static_cast<float>(stripBounds.getCentreY());
 
-    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::grip));
+    g.setColour(findColour(juce::TextButton::textColourOffId).withAlpha(JUCEAppBasics::Theme::Alpha::grip));
     for (int i = -1; i <= 1; ++i)
     {
         const auto pill = juce::Rectangle<float>(

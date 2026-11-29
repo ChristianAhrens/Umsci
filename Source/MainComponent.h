@@ -20,6 +20,8 @@
 
 #include <JuceHeader.h>
 #include <Theme.h>
+#include <CustomLookAndFeel.h>
+#include <ToolbarPlate.h>
 
 #include "UmsciAppConfiguration.h"
 #include "UmsciExternalControlComponent.h"
@@ -197,20 +199,21 @@ private:
             const auto b = getLocalBounds().toFloat();
 
             // Background — match the semi-transparent panel background
-            g.setColour(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId)
+            g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceTrackColourId)
                                         .withAlpha(JUCEAppBasics::Theme::Alpha::panel));
             g.fillRect(b);
 
-            // Coloured border line on the content-facing edge — mirrors the panel border
-            g.setColour(m_highlightColour);
+            // Neutral border line on the content-facing edge — mirrors the panel border
+            const auto lineColour = getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId);
+            g.setColour(lineColour);
             if (m_isLandscape)
-                g.drawLine(0.75f, 0.0f, 0.75f, b.getHeight(), 1.5f);
+                g.drawLine(0.5f, 0.0f, 0.5f, b.getHeight(), 1.0f);
             else
-                g.drawLine(0.0f, 0.75f, b.getWidth(), 0.75f, 1.5f);
+                g.drawLine(0.0f, 0.5f, b.getWidth(), 0.5f, 1.0f);
 
             // End cap on the far edge: dimmed line, full length with 5px margin at each end
             // — mirrors the panel separator line style (panels use y=5..height-5)
-            g.setColour(m_highlightColour.withAlpha(0.18f));
+            g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
             if (m_isLandscape)
             {
                 const float lineX = b.getRight() - 1.0f;
@@ -227,7 +230,7 @@ private:
             constexpr float pillH = 2.0f;
             constexpr float gap   = 5.0f;
 
-            g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::grip));
+            g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId).withAlpha(JUCEAppBasics::Theme::Alpha::grip));
             if (m_isLandscape)
             {
                 const float cx = b.getCentreX();
@@ -331,6 +334,7 @@ private:
     std::unique_ptr<juce::DrawableButton>           m_connectionToggleButton;
 
     std::unique_ptr<juce::DrawableButton>           m_aboutButton;
+    JUCEAppBasics::ToolbarPlate                     m_toolbarPlate;             ///< See-through surface behind the three toolbar buttons.
     std::unique_ptr<JUCEAppBasics::AboutComponent>                 m_aboutComponent;
 
     std::unique_ptr<UmsciSnapshotComponent>         m_snapshotComponent;
