@@ -1,0 +1,5 @@
+<map id="UpmixMidiController" name="UpmixMidiController">
+<area shape="rect" id="Node000001" title="Owns the MIDI input device and maps learned MIDI messages to upmix parameter domain values." alt="" coords="14,81,170,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,179,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,47,94,82,90,80,90,51"/>
+</map>

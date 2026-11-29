@@ -1,0 +1,56 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="66,471,198,499"/>
+<area shape="rect" id="Node000001" href="$classCustomParameterControlConfigDialog.html" title="Settings panel for user&#45;defined OSC parameter control." alt="" coords="323,351,549,395"/>
+<area shape="poly" id="edge4_Node000000_Node000001" title=" " alt="" coords="173,462,235,433,306,405,345,394,341,398,308,410,238,438,177,466"/>
+<area shape="rect" id="Node000002" href="$classMainComponent.html" title="Root JUCE component — the top&#45;level UI that wires together the device connection, the visualisation,..." alt="" coords="372,83,500,111"/>
+<area shape="poly" id="edge5_Node000000_Node000002" title=" " alt="" coords="143,456,226,272,272,180,291,147,305,130,336,111,373,101,369,105,338,116,308,134,295,150,277,182,231,274,148,458"/>
+<area shape="rect" id="Node000005" href="$classUmsciConnectingComponent.html" title="Fullscreen progress overlay shown while the OCP.1 connection is being established,..." alt="" coords="331,419,541,447"/>
+<area shape="poly" id="edge6_Node000000_Node000005" title=" " alt="" coords="212,469,353,446,349,449,214,474"/>
+<area shape="rect" id="Node000006" href="$classUmsciControlComponent.html" title="The main visualisation and interaction surface for Umsci." alt="" coords="344,143,528,171"/>
+<area shape="poly" id="edge7_Node000000_Node000006" title=" " alt="" coords="139,456,159,397,192,322,214,283,240,246,271,211,305,181,345,164,341,168,308,186,274,215,245,249,219,286,197,325,164,399,144,457"/>
+<area shape="rect" id="Node000008" href="$classUmsciDbprProjectComponent.html" title="Floating side&#45;panel that shows a condensed summary of a loaded .dbpr project." alt="" coords="329,712,542,740"/>
+<area shape="poly" id="edge8_Node000000_Node000008" title=" " alt="" coords="155,508,261,639,282,673,292,686,308,699,332,711,327,713,305,703,288,690,278,676,256,643,154,514"/>
+<area shape="rect" id="Node000017" href="$classUmsciDiscoveringHintComponent.html" title="Fullscreen overlay shown while there is no connection to the DS100." alt="" coords="315,471,556,499"/>
+<area shape="poly" id="edge9_Node000000_Node000017" title=" " alt="" coords="212,483,317,483,313,487,215,487"/>
+<area shape="rect" id="Node000018" href="$classUmsciExternalControlComponent.html" title="Settings panel for MIDI&#45; and OSC&#45;based external control of the six upmix transform parameters (rotati..." alt="" coords="317,523,555,551"/>
+<area shape="poly" id="edge10_Node000000_Node000018" title=" " alt="" coords="212,496,353,521,349,524,214,501"/>
+<area shape="rect" id="Node000019" href="$classUmsciExternalControlComponent_1_1MidiTab.html" title=" " alt="" coords="317,644,555,689"/>
+<area shape="poly" id="edge11_Node000000_Node000019" title=" " alt="" coords="156,508,222,569,263,602,308,629,336,643,331,644,305,634,260,606,219,573,157,513"/>
+<area shape="rect" id="Node000021" href="$classUmsciExternalControlComponent_1_1OscTab.html" title=" " alt="" coords="317,575,555,619"/>
+<area shape="poly" id="edge12_Node000000_Node000021" title=" " alt="" coords="174,503,238,532,308,560,346,573,341,575,306,565,235,537,176,508"/>
+<area shape="rect" id="Node000010" href="$classUmsciLevelMeterPaintComponent.html" title="Transparent overlay component that paints circular radial level meters for the upmix channels,..." alt="" coords="315,764,557,792"/>
+<area shape="poly" id="edge13_Node000000_Node000010" title=" " alt="" coords="157,508,209,567,261,640,275,672,280,700,288,725,308,750,329,764,324,764,305,754,283,728,275,702,269,674,256,642,205,570,158,513"/>
+<area shape="rect" id="Node000012" href="$classUmsciPaintNControlComponentBase.html" title="Abstract base class for all three overlaid visualisation layers in UmsciControlComponent." alt="" coords="307,195,565,223"/>
+<area shape="poly" id="edge14_Node000000_Node000012" title=" " alt="" coords="142,456,165,407,200,346,247,285,275,257,305,233,332,221,329,225,308,238,278,261,251,288,204,349,170,409,147,458"/>
+<area shape="rect" id="Node000022" href="$classUmsciSnapshotComponent.html" title="Floating side&#45;panel for storing and recalling a single upmix transform snapshot." alt="" coords="337,247,534,275"/>
+<area shape="poly" id="edge18_Node000000_Node000022" title=" " alt="" coords="147,457,173,417,208,371,253,324,305,285,339,272,335,276,308,290,257,328,213,374,177,420,151,459"/>
+<area shape="rect" id="Node000016" href="$classUmsciUpmixParamsComponent.html" title="Floating left&#45;side panel for batch&#45;controlling Positioning_SourceSpread and Positioning_SourceDelayMo..." alt="" coords="322,816,550,844"/>
+<area shape="poly" id="edge19_Node000000_Node000016" title=" " alt="" coords="158,507,211,565,238,601,261,640,271,664,276,687,278,728,283,765,292,783,308,802,327,816,322,816,305,806,288,786,278,767,272,728,270,688,266,666,256,642,233,604,207,569,159,512"/>
+<area shape="rect" id="Node000023" href="$classUmsciUpmixSettingsComponent.html" title="Body of the &quot;Upmix control settings&quot; dialog, presented inside a juce::AlertWindow via addCustomCompon..." alt="" coords="319,299,552,327"/>
+<area shape="poly" id="edge20_Node000000_Node000023" title=" " alt="" coords="153,458,217,396,260,363,306,336,337,326,333,329,308,341,263,367,221,400,158,461"/>
+<area shape="rect" id="Node000024" href="$classUmsciZeroconfDiscoverComboComponent.html" title="A ComboBox that continuously scans the local network for DS100 devices announced via Zeroconf/mDNS an..." alt="" coords="324,868,548,913"/>
+<area shape="poly" id="edge21_Node000000_Node000024" title=" " alt="" coords="159,507,213,565,239,601,261,640,273,672,277,702,276,755,276,780,279,804,289,828,309,854,327,870,321,869,305,858,285,831,274,805,270,780,271,755,272,702,268,673,256,642,234,604,208,568,160,513"/>
+<area shape="rect" id="Node000013" href="$classUmsciLoudspeakersPaintComponent.html" title="The bottom layer of the UmsciControlComponent stack — paints a speaker SVG icon at each loudspeaker&#39;s..." alt="" coords="613,222,871,250"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="579,219,615,223,610,226,582,224"/>
+<area shape="rect" id="Node000014" href="$classUmsciSoundobjectsPaintComponent.html" title="The middle layer of the UmsciControlComponent stack — paints a filled circle for each sound object an..." alt="" coords="614,170,870,198"/>
+<area shape="poly" id="edge16_Node000012_Node000014" title=" " alt="" coords="579,195,616,193,611,196,582,199"/>
+<area shape="rect" id="Node000011" href="$classUmsciUpmixIndicatorPaintNControlComponent.html" title="The top layer of the UmsciControlComponent stack — renders an interactive upmix speaker ring and lets..." alt="" coords="645,928,839,973"/>
+<area shape="poly" id="edge17_Node000012_Node000011" title=" " alt="" coords="560,229,567,234,586,257,604,289,637,370,665,469,689,577,724,787,741,929,736,926,718,787,684,578,660,470,632,371,599,291,582,260,563,238,561,234"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="45,75,219,119"/>
+<area shape="poly" id="edge22_Node000003_Node000002" title=" " alt="" coords="233,95,373,95,369,99,236,99"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="38,652,226,680"/>
+<area shape="poly" id="edge23_Node000020_Node000019" title=" " alt="" coords="241,664,319,665,314,668,242,669"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="85,790,179,818"/>
+<area shape="poly" id="edge24_Node000009_Node000008" title=" " alt="" coords="192,782,306,750,363,739,358,742,307,756,195,787"/>
+<area shape="poly" id="edge25_Node000009_Node000010" title=" " alt="" coords="194,796,317,787,312,790,196,801"/>
+<area shape="poly" id="edge26_Node000009_Node000011" title=" " alt="" coords="194,815,230,831,261,854,273,870,279,887,283,919,287,948,295,961,308,973,353,997,403,1010,454,1015,506,1013,557,1006,605,996,683,974,688,973,606,1001,558,1012,506,1019,454,1021,402,1016,352,1002,305,978,291,965,282,950,277,919,274,888,268,873,257,858,227,835,194,821"/>
+<area shape="poly" id="edge27_Node000009_Node000016" title=" " alt="" coords="194,806,323,819,319,822,195,812"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="323,936,548,964"/>
+<area shape="poly" id="edge28_Node000015_Node000011" title=" " alt="" coords="564,948,647,950,642,951,564,953"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="45,5,219,50"/>
+<area shape="poly" id="edge29_Node000004_Node000002" title=" " alt="" coords="233,48,374,81,369,84,235,53"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="36,144,228,189"/>
+<area shape="poly" id="edge30_Node000007_Node000006" title=" " alt="" coords="242,161,345,158,341,162,245,165"/>
+<area shape="rect" id="Node000025" title=" " alt="" coords="5,868,259,913"/>
+<area shape="poly" id="edge31_Node000025_Node000024" title=" " alt="" coords="274,888,326,890,321,891,275,893"/>
+</map>

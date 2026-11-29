@@ -1,0 +1,7 @@
+<map id="DeviceController" name="DeviceController">
+<area shape="rect" id="Node000001" title="JUCE&#45;aware singleton that wraps NanoOcp1::SoundscapeController." alt="" coords="173,81,303,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,244,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,39,220,80,215,81,157,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="268,5,434,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="321,41,259,83,257,78,316,42"/>
+</map>

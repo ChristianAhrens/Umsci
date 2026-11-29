@@ -1,0 +1,7 @@
+<map id="UmsciControlComponent" name="UmsciControlComponent">
+<area shape="rect" id="Node000001" title="The main visualisation and interaction surface for Umsci." alt="" coords="71,98,255,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,137,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,50,151,97,146,98,96,54"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="161,5,352,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,59,179,100,177,95,218,61"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="UmsciZeroconfDiscoverComboComponent" name="UmsciZeroconfDiscoverComboComponent">
+<area shape="rect" id="Node000001" title="A ComboBox that continuously scans the local network for DS100 devices announced via Zeroconf/mDNS an..." alt="" coords="67,98,291,143"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,137,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,49,156,97,151,98,97,54"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="160,5,414,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="252,59,206,100,203,95,247,61"/>
+</map>

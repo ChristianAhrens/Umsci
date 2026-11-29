@@ -1,0 +1,11 @@
+<map id="UmsciUpmixIndicatorPaintNControlComponent" name="UmsciUpmixIndicatorPaintNControlComponent">
+<area shape="rect" id="Node000001" title="The top layer of the UmsciControlComponent stack — renders an interactive upmix speaker ring and lets..." alt="" coords="303,157,497,201"/>
+<area shape="rect" id="Node000002" href="$classUmsciPaintNControlComponentBase.html" title="Abstract base class for all three overlaid visualisation layers in UmsciControlComponent." alt="" coords="5,81,264,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,111,332,155,327,157,191,116"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="69,5,200,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="136,46,137,81,132,80,133,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="287,81,512,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="402,123,402,158,398,154,398,126"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="537,81,631,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="543,115,450,159,448,153,538,116"/>
+</map>

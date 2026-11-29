@@ -1,0 +1,15 @@
+<map id="Source/UpmixMidiController.cpp" name="Source/UpmixMidiController.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="113,5,343,33"/>
+<area shape="rect" id="Node000002" href="$UpmixMidiController_8h.html" title=" " alt="" coords="144,81,312,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="229,31,230,66,225,64,227,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,232,112,260"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="171,111,131,130,110,143,93,158,75,187,65,218,60,216,70,185,88,155,107,139,128,125,175,108"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="345,232,591,260"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="266,107,315,127,367,154,411,187,448,222,443,221,407,191,364,159,313,132,265,112"/>
+<area shape="rect" id="Node000005" href="$UmsciExternalControlComponent_8h.html" title=" " alt="" coords="103,157,353,184"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="229,107,230,142,225,140,226,111"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="200,186,103,228,101,223,195,184"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="271,182,413,227,408,228,270,188"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="135,232,320,260"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="230,183,230,218,226,215,226,187"/>
+</map>

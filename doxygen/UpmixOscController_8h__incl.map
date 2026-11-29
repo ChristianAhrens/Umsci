@@ -1,0 +1,12 @@
+<map id="Source/UpmixOscController.h" name="Source/UpmixOscController.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="53,5,264,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,157,112,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,32,114,83,75,145,71,141,110,79,146,36"/>
+<area shape="rect" id="Node000003" href="$UmsciExternalControlComponent_8h.html" title=" " alt="" coords="124,81,374,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,31,224,71,219,71,174,36"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="217,111,107,153,106,148,214,107"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="135,157,382,184"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="253,107,257,143,253,140,249,111"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="406,157,591,184"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="294,107,442,151,437,152,293,112"/>
+</map>

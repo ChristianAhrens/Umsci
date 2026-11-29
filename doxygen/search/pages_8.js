@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['adaptation_20inside_20alertwindow_0',['Layout adaptation inside AlertWindow',['../classUmsciZeroconfDiscoverComboComponent.html#autotoc_md39',1,'']]],
+  ['added_1',['Added',['../md_CHANGELOG.html#autotoc_md94',1,'Added'],['../md_CHANGELOG.html#autotoc_md97',1,'Added'],['../md_CHANGELOG.html#autotoc_md101',1,'Added'],['../md_CHANGELOG.html#autotoc_md105',1,'Added'],['../md_CHANGELOG.html#autotoc_md109',1,'Added'],['../md_CHANGELOG.html#autotoc_md113',1,'Added'],['../md_CHANGELOG.html#autotoc_md117',1,'Added'],['../md_CHANGELOG.html#autotoc_md121',1,'Added'],['../md_CHANGELOG.html#autotoc_md125',1,'Added'],['../md_CHANGELOG.html#autotoc_md129',1,'Added'],['../md_CHANGELOG.html#autotoc_md133',1,'Added'],['../md_CHANGELOG.html#autotoc_md137',1,'Added'],['../md_CHANGELOG.html#autotoc_md141',1,'Added'],['../md_CHANGELOG.html#autotoc_md145',1,'Added'],['../md_CHANGELOG.html#autotoc_md149',1,'Added']]],
+  ['adjust_20the_20upmix_20indicator_2',['Step 4 — Set up and adjust the upmix indicator',['../index.html#autotoc_md53',1,'']]],
+  ['alertwindow_3',['Layout adaptation inside AlertWindow',['../classUmsciZeroconfDiscoverComboComponent.html#autotoc_md39',1,'']]],
+  ['align_20the_20ring_20to_20the_20room_4',['4b — Align the ring to the room',['../index.html#autotoc_md55',1,'']]],
+  ['alignment_5',['Upmix monitoring and alignment',['../index.html#autotoc_md59',1,'']]],
+  ['and_20adjust_20the_20upmix_20indicator_6',['Step 4 — Set up and adjust the upmix indicator',['../index.html#autotoc_md53',1,'']]],
+  ['and_20alignment_7',['Upmix monitoring and alignment',['../index.html#autotoc_md59',1,'']]],
+  ['and_20editing_8',['General soundobject position monitoring and editing',['../index.html#autotoc_md60',1,'']]],
+  ['and_20embedded_20deployment_9',['Kiosk and embedded deployment',['../index.html#autotoc_md81',1,'']]],
+  ['and_20first_20soundobject_10',['4a — Choose the channel format and first soundobject',['../index.html#autotoc_md54',1,'']]],
+  ['and_20hittest_20dead_20zones_11',['Touch-zoom and hitTest dead zones',['../classUmsciSoundobjectsPaintComponent.html#autotoc_md29',1,'']]],
+  ['and_20pan_12',['Zoom and pan',['../index.html#autotoc_md67',1,'']]],
+  ['and_20pan_20internals_13',['Zoom and pan internals',['../index.html#autotoc_md86',1,'']]],
+  ['and_20sibling_20synchronisation_14',['Viewport zoom and sibling synchronisation',['../classUmsciControlComponent.html#autotoc_md11',1,'']]],
+  ['and_20touch_20routing_15',['hitTest and touch routing',['../classUmsciUpmixIndicatorPaintNControlComponent.html#autotoc_md34',1,'']]],
+  ['and_20verify_16',['Step 2 — Connect and verify',['../index.html#autotoc_md49',1,'']]],
+  ['app_20functionality_17',['Umsci - app functionality',['../index.html#autotoc_md64',1,'']]],
+  ['application_20architecture_20overview_18',['Application architecture overview',['../classMainComponent.html#autotoc_md3',1,'']]],
+  ['architecture_19',['Code architecture',['../index.html#autotoc_md83',1,'']]],
+  ['architecture_20overview_20',['Application architecture overview',['../classMainComponent.html#autotoc_md3',1,'']]],
+  ['assignments_21',['Parameter assignments',['../index.html#autotoc_md79',1,'']]]
+];

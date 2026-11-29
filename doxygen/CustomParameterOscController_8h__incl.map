@@ -1,0 +1,10 @@
+<map id="Source/CustomParameterControl/CustomParameterOscController.h" name="Source/CustomParameterControl/CustomParameterOscController.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,247,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="6,174,112,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,48,87,99,68,160,63,158,82,97,109,53"/>
+<area shape="rect" id="Node000003" href="$CustomParameterConfig_8h.html" title=" " alt="" coords="97,98,288,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="144,48,175,86,170,86,143,53"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="171,126,97,169,95,164,166,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="136,174,358,201"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="204,124,231,162,226,161,201,129"/>
+</map>

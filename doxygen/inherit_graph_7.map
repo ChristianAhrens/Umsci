@@ -1,0 +1,7 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,48,120,76"/>
+<area shape="rect" id="Node000001" href="$classDeviceController_1_1RemoteObjectReceivedMessage.html" title=" " alt="" coords="184,5,373,50"/>
+<area shape="poly" id="edge32_Node000000_Node000001" title=" " alt="" coords="134,48,185,42,181,44,136,53"/>
+<area shape="rect" id="Node000002" href="$classDeviceController_1_1StateChangeMessage.html" title=" " alt="" coords="168,75,389,119"/>
+<area shape="poly" id="edge33_Node000000_Node000002" title=" " alt="" coords="135,71,170,79,165,80,135,77"/>
+</map>

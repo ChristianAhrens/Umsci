@@ -1,0 +1,21 @@
+<map id="Source/dbprProjectUtils.h" name="Source/dbprProjectUtils.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="353,5,538,33"/>
+<area shape="rect" id="Node000002" href="$DbprController_8h.html" title=" " alt="" coords="90,90,266,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="387,40,222,91,220,86,390,36"/>
+<area shape="rect" id="Node000007" href="$UmsciDbprProjectComponent_8h.html" title=" " alt="" coords="290,81,602,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="447,47,448,82,443,79,444,51"/>
+<area shape="rect" id="Node000009" href="$dbprProjectUtils_8cpp.html" title=" " alt="" coords="626,90,826,117"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="505,35,684,88,678,90,505,40"/>
+<area shape="rect" id="Node000003" href="$DbprController_8cpp.html" title=" " alt="" coords="5,182,196,210"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,127,114,184,110,180,155,131"/>
+<area shape="rect" id="Node000004" href="$MainComponent_8h.html" title=" " alt="" coords="220,182,408,210"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="210,123,297,181,291,182,209,129"/>
+<area shape="rect" id="Node000005" href="$Main_8cpp.html" title=" " alt="" coords="192,266,321,294"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="298,221,267,268,264,264,294,224"/>
+<area shape="rect" id="Node000006" href="$MainComponent_8cpp.html" title=" " alt="" coords="344,266,548,294"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="349,216,427,266,422,266,347,221"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="404,134,334,184,332,179,399,136"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="448,140,448,267,443,264,444,143"/>
+<area shape="rect" id="Node000008" href="$UmsciDbprProjectComponent_8cpp.html" title=" " alt="" coords="483,174,809,218"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="508,130,601,173,595,173,507,135"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UpmixOscController" name="UpmixOscController">
+<area shape="rect" id="Node000001" title="Owns the OSC receiver and maps incoming OSC float messages to upmix parameter domain values." alt="" coords="33,115,185,143"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,213,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,81,111,116,107,113,107,84"/>
+</map>

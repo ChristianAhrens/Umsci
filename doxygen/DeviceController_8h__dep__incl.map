@@ -1,0 +1,14 @@
+<map id="Source/DeviceController.h" name="Source/DeviceController.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="254,5,444,33"/>
+<area shape="rect" id="Node000002" href="$DeviceController_8cpp.html" title=" " alt="" coords="5,81,210,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="289,40,152,83,150,78,293,36"/>
+<area shape="rect" id="Node000003" href="$Main_8cpp.html" title=" " alt="" coords="234,81,362,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="333,45,309,83,305,79,329,48"/>
+<area shape="rect" id="Node000004" href="$MainComponent_8cpp.html" title=" " alt="" coords="298,157,501,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="362,45,377,80,399,158,394,155,372,82,359,49"/>
+<area shape="rect" id="Node000005" href="$UmsciControlComponent_8h.html" title=" " alt="" coords="437,81,682,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="401,36,524,80,519,81,400,41"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="520,115,429,159,427,154,514,116"/>
+<area shape="rect" id="Node000006" href="$UmsciControlComponent_8cpp.html" title=" " alt="" coords="526,157,785,184"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="590,116,641,157,636,156,588,121"/>
+</map>

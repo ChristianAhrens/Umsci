@@ -1,0 +1,8 @@
+<map id="Source/UmsciPaintNControlComponents/UmsciLoudspeakersPaintComponent.h" name="Source/UmsciPaintNControlComponents/UmsciLoudspeakersPaintComponent.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,275,67"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="87,208,193,235"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,65,104,91,93,116,89,137,93,159,103,178,117,196,111,196,98,181,88,161,83,137,88,114,99,89,114,70"/>
+<area shape="rect" id="Node000003" href="$UmsciPaintNControlComponentBase_8h.html" title=" " alt="" coords="103,115,329,160"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,65,193,102,187,103,163,70"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="198,159,164,198,161,194,194,161"/>
+</map>
