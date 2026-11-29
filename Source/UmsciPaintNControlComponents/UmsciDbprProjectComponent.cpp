@@ -17,6 +17,7 @@
  */
 
 #include "UmsciDbprProjectComponent.h"
+#include <CustomLookAndFeel.h>
 #include <Theme.h>
 
 UmsciDbprProjectComponent::UmsciDbprProjectComponent()
@@ -129,16 +130,17 @@ void UmsciDbprProjectComponent::paint(juce::Graphics& g)
     const auto stripBounds   = bounds.withLeft(contentWidth);
 
     // ── Panel background ──────────────────────────────────────────────────────
-    g.setColour(findColour(juce::ResizableWindow::backgroundColourId).withAlpha(JUCEAppBasics::Theme::Alpha::panel));
-    g.fillRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f);
+    g.setColour(findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceTrackColourId).withAlpha(JUCEAppBasics::Theme::Alpha::panel));
+    g.fillRoundedRectangle(bounds.toFloat().reduced(1.0f), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
 
     // ── Border in highlight colour (dims during flash-off phase) ──────────────
     const auto borderOpacity = (isTimerRunning() && !m_flashState) ? JUCEAppBasics::Theme::Alpha::flashDim : 1.0f;
-    g.setColour(m_highlightColour.withAlpha(borderOpacity));
-    g.drawRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f, 1.5f);
+    // neutral border; while the panel flashes to signal a problem the border carries the highlight colour
+    g.setColour(isTimerRunning() ? m_highlightColour.withAlpha(borderOpacity) : getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId));
+    g.drawRoundedRectangle(bounds.toFloat().reduced(1.0f), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius), static_cast<float>(JUCEAppBasics::Theme::Size::hairline));
 
     // ── Vertical separator between content and grab strip ─────────────────────
-    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::separator));
+    g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
     g.drawVerticalLine(contentWidth, 5.0f, static_cast<float>(getHeight()) - 5.0f);
 
     // ── Content ───────────────────────────────────────────────────────────────
@@ -234,7 +236,7 @@ void UmsciDbprProjectComponent::paintGrabStrip(juce::Graphics& g, juce::Rectangl
     const float cx = static_cast<float>(stripBounds.getCentreX());
     const float cy = static_cast<float>(stripBounds.getCentreY());
 
-    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::grip));
+    g.setColour(findColour(juce::TextButton::textColourOffId).withAlpha(JUCEAppBasics::Theme::Alpha::grip));
 
     for (int i = -1; i <= 1; ++i)
     {
@@ -249,15 +251,15 @@ void UmsciDbprProjectComponent::paintGrabStrip(juce::Graphics& g, juce::Rectangl
 void UmsciDbprProjectComponent::updateButtonImages()
 {
     auto syncDrawable = juce::Drawable::createFromSVGString(BinaryData::sync_arrow_up_24dp_svg);
-    syncDrawable->replaceColour(juce::Colours::black, m_highlightColour);
+    syncDrawable->replaceColour(juce::Colours::black, getLookAndFeel().findColour(juce::TextButton::textColourOnId));
     m_syncButton->setImages(syncDrawable.get());
 
     auto loadDrawable = juce::Drawable::createFromSVGString(BinaryData::file_open_24dp_svg);
-    loadDrawable->replaceColour(juce::Colours::black, m_highlightColour);
+    loadDrawable->replaceColour(juce::Colours::black, getLookAndFeel().findColour(juce::TextButton::textColourOnId));
     m_loadButton->setImages(loadDrawable.get());
 
     auto deleteDrawable = juce::Drawable::createFromSVGString(BinaryData::delete_24dp_svg);
-    deleteDrawable->replaceColour(juce::Colours::black, m_highlightColour);
+    deleteDrawable->replaceColour(juce::Colours::black, getLookAndFeel().findColour(juce::TextButton::textColourOnId));
     m_deleteButton->setImages(deleteDrawable.get());
 
     m_syncProblemDrawable = juce::Drawable::createFromSVGString(BinaryData::sync_problem_24dp_svg);
@@ -310,6 +312,11 @@ void UmsciDbprProjectComponent::clearProjectData()
     m_projectData = dbpr::ProjectData{};
     m_hasData     = false;
     repaint();
+}
+
+void UmsciDbprProjectComponent::lookAndFeelChanged()
+{
+    updateButtonImages();
 }
 
 void UmsciDbprProjectComponent::setHighlightColour(const juce::Colour& colour)

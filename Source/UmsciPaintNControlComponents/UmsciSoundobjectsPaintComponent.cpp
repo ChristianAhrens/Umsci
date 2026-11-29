@@ -49,9 +49,11 @@ void UmsciSoundobjectsPaintComponent::paint(juce::Graphics &g)
         auto sourceScreenPos = sourceScreenPositionKV.second.toFloat();
 
         // Paint source thumb
+        g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId));
         g.drawEllipse(juce::Rectangle<float>(sourceScreenPos.getX() - (knobSize / 2.0f), sourceScreenPos.getY() - (knobSize / 2.0f), knobSize, knobSize), knobThickness);
 
-        // Paint source number
+        // Paint source number, in muted text so that it stays readable next to the accent rings and dots
+        g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText));
         juce::String textLabel = juce::String(sourceId);
         auto fontDependantWidth = float(juce::GlyphArrangement::getStringWidthInt(font, textLabel));
         g.drawText(textLabel, juce::Rectangle<float>(sourceScreenPos.getX() - (0.5f * fontDependantWidth), sourceScreenPos.getY() + 3, fontDependantWidth, knobSize * 2.0f), Justification::centred, true);

@@ -97,6 +97,9 @@ public:
      *         indicator. Triggers a repaint. */
     void setHighlightColour(const juce::Colour& colour);
 
+    /** The panel icons use the text colour of the look and feel, so they are rebuilt when it changes. */
+    void lookAndFeelChanged() override;
+
     /**
      * @brief Starts or stops the cyclic mismatch-flash animation.
      *

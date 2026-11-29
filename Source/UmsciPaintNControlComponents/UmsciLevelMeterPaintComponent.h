@@ -99,6 +99,9 @@ public:
      */
     void setLevelValue(std::int16_t sourceId, float normalizedLevel);
 
+    /** The level in dB that is at the centre (0) of the meter; the outer circle is 0 dB. */
+    static constexpr float kMindB = -120.0f;
+
 private:
     //==============================================================================
     void timerCallback() override;
@@ -122,6 +125,7 @@ private:
 
     /** @brief Paints one ring of radial level bars (fill polygon + hold lines). */
     void paintMeterRing(juce::Graphics& g, const MeterRing& ring) const;
+    void paintRingLabels(juce::Graphics& g, const MeterRing& ring, float tiltDegrees) const;
 
     //==============================================================================
     juce::Point<float> m_centre;
@@ -136,6 +140,7 @@ private:
 
     static constexpr float kHoldDurationMs  = 2000.0f;  ///< Hold window in milliseconds.
     static constexpr float kHalfMeterWidth  = 2.5f;     ///< Half the perpendicular bar width in pixels.
+    static constexpr float kLabelLineTiltDegrees = 12.0f; ///< Tilt of the line the dB labels of a ring sit on (floor: right, height: left).
     static constexpr float kMeterLineWidth  = 4.0f;     ///< Stroke width for per-channel level lines.
     static constexpr int   kTimerIntervalMs = 50;        ///< Timer interval ≈ 20 fps (covers the ~40 ms OCP update cycle).
 

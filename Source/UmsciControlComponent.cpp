@@ -916,7 +916,7 @@ void UmsciControlComponent::setUpmixLevelValue(std::int16_t sourceId, float dBLe
 {
     // MatrixInput_LevelMeterPostMute delivers dB values in the range [-120, 0].
     // Normalize to [0, 1] for the level meter component.
-    static constexpr float kMindB = -120.0f;
+    constexpr auto kMindB = UmsciLevelMeterPaintComponent::kMindB;
     float normalized = juce::jlimit(0.0f, 1.0f, (dBLevel - kMindB) / (-kMindB));
     if (m_levelMeterPaintComponent)
         m_levelMeterPaintComponent->setLevelValue(sourceId, normalized);

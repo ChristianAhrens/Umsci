@@ -17,6 +17,7 @@
  */
 
 #include "UmsciSnapshotComponent.h"
+#include <CustomLookAndFeel.h>
 #include <Theme.h>
 
 UmsciSnapshotComponent::UmsciSnapshotComponent()
@@ -124,15 +125,15 @@ void UmsciSnapshotComponent::paint(juce::Graphics& g)
     const auto stripBounds   = bounds.withLeft(contentWidth);
 
     // ── Panel background ──────────────────────────────────────────────────────
-    g.setColour(findColour(juce::ResizableWindow::backgroundColourId).withAlpha(JUCEAppBasics::Theme::Alpha::panel));
-    g.fillRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f);
+    g.setColour(findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceTrackColourId).withAlpha(JUCEAppBasics::Theme::Alpha::panel));
+    g.fillRoundedRectangle(bounds.toFloat().reduced(1.0f), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
 
-    // ── Border in highlight colour ─────────────────────────────────────────────
-    g.setColour(m_highlightColour);
-    g.drawRoundedRectangle(bounds.toFloat().reduced(1.0f), 5.0f, 1.5f);
+    // ── Neutral border ──────────────────────────────────────────────────────
+    g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId));
+    g.drawRoundedRectangle(bounds.toFloat().reduced(1.0f), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius), static_cast<float>(JUCEAppBasics::Theme::Size::hairline));
 
     // ── Vertical separator between content and grab strip ─────────────────────
-    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::separator));
+    g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
     g.drawVerticalLine(contentWidth, 5.0f, static_cast<float>(getHeight()) - 5.0f);
 
     // ── Content ───────────────────────────────────────────────────────────────
@@ -201,7 +202,7 @@ void UmsciSnapshotComponent::paintGrabStrip(juce::Graphics& g, juce::Rectangle<i
     const float cx = static_cast<float>(stripBounds.getCentreX());
     const float cy = static_cast<float>(stripBounds.getCentreY());
 
-    g.setColour(m_highlightColour.withAlpha(JUCEAppBasics::Theme::Alpha::grip));
+    g.setColour(findColour(juce::TextButton::textColourOffId).withAlpha(JUCEAppBasics::Theme::Alpha::grip));
     for (int i = -1; i <= 1; ++i)
     {
         const auto pill = juce::Rectangle<float>(
@@ -247,6 +248,11 @@ void UmsciSnapshotComponent::clearSnapshotData()
     repaint();
 }
 
+void UmsciSnapshotComponent::lookAndFeelChanged()
+{
+    updateButtonImages();
+}
+
 void UmsciSnapshotComponent::setHighlightColour(const juce::Colour& colour)
 {
     m_highlightColour = colour;
@@ -275,10 +281,10 @@ UmsciSnapshotComponent::PanelState UmsciSnapshotComponent::getPanelState() const
 void UmsciSnapshotComponent::updateButtonImages()
 {
     auto storeDrawable = juce::Drawable::createFromSVGString(BinaryData::variable_add_24dp_svg);
-    storeDrawable->replaceColour(juce::Colours::black, m_highlightColour);
+    storeDrawable->replaceColour(juce::Colours::black, getLookAndFeel().findColour(juce::TextButton::textColourOnId));
     m_storeButton->setImages(storeDrawable.get());
 
     auto recallDrawable = juce::Drawable::createFromSVGString(BinaryData::variable_insert_24dp_svg);
-    recallDrawable->replaceColour(juce::Colours::black, m_highlightColour);
+    recallDrawable->replaceColour(juce::Colours::black, getLookAndFeel().findColour(juce::TextButton::textColourOnId));
     m_recallButton->setImages(recallDrawable.get());
 }

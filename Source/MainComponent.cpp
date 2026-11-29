@@ -66,6 +66,10 @@ MainComponent::MainComponent()
     m_discoverHintComponent->setVisible(true);
 
     m_aboutComponent = std::make_unique<JUCEAppBasics::AboutComponent>(BinaryData::UmsciRect_png, BinaryData::UmsciRect_pngSize, "https://christianahrens.github.io/Umsci");
+    // the plate is added first so that the buttons, which are always on top as well, lie above it
+    m_toolbarPlate.setSeeThrough(true);
+    addAndMakeVisible(m_toolbarPlate);
+
     m_aboutButton = std::make_unique<juce::DrawableButton>("About", juce::DrawableButton::ButtonStyle::ImageFitted);
     m_aboutButton->setTooltip(juce::String("About ") + juce::JUCEApplication::getInstance()->getApplicationName());
     m_aboutButton->onClick = [this] {
@@ -197,6 +201,7 @@ MainComponent::MainComponent()
         m_aboutButton->setVisible(false);
         m_settingsButton->setVisible(false);
         m_connectionToggleButton->setVisible(false);
+        m_toolbarPlate.setVisible(false);
     }
 
     m_snapshotComponent = std::make_unique<UmsciSnapshotComponent>();
@@ -684,6 +689,7 @@ void MainComponent::resized()
             m_aboutButton->setBounds(leftButtons.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
             m_settingsButton->setBounds(leftButtons.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
             m_connectionToggleButton->setBounds(rightButtons.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
+            m_toolbarPlate.fitTo({ m_aboutButton.get(), m_settingsButton.get(), m_connectionToggleButton.get() });
         }
     }
 }
